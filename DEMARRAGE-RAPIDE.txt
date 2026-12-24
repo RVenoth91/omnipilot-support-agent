@@ -1,0 +1,28 @@
+OmniPilot Support Agent — par Venoth RAJASEKARAN
+DÉMARRAGE RAPIDE (sans taper de commandes)
+================================================
+
+1. Installez Python 3.12 depuis https://www.python.org/downloads/
+   Sur Windows, cochez bien la case « Add Python to PATH »
+   pendant l'installation. (À faire une seule fois.)
+
+2. Dézippez omnipilot-support-agent.zip, puis ouvrez le dossier
+   « omnipilot-support-agent ».
+
+3. Double-cliquez le fichier de démarrage de votre ordinateur :
+   - Windows :  DEMARRER-Windows.bat
+   - Mac     :  DEMARRER-Mac.command
+   - Linux   :  DEMARRER-Linux.sh
+
+   Au premier lancement, tout s'installe automatiquement
+   (quelques minutes). Ensuite, votre navigateur s'ouvre tout
+   seul sur l'interface : http://127.0.0.1:8000
+
+   Les fois suivantes, le démarrage est presque immédiat.
+
+4. Laissez la fenêtre noire ouverte pendant que vous utilisez
+   OmniPilot. Pour arrêter : fermez cette fenêtre (ou Ctrl+C).
+
+En cas d'erreur : copiez le message affiché dans la fenêtre
+et envoyez-le à Sésame, il vous dira quoi corriger.
+Le mode d'emploi complet est dans docs/MANUEL.html
