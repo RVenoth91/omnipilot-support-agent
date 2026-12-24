@@ -1,0 +1,4 @@
+# Couche IA optionnelle : navigation par vision + DOM via browser-use.
+# Séparée du cœur car browser-use tire de nombreuses dépendances (LLM, etc.)
+# et exige une clé API. Le cœur OmniPilot fonctionne intégralement sans elle.
+browser-use>=0.1,<1
