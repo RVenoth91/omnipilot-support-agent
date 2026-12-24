@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>OmniPilot Demo Shop — Connexion</title>
+<style>body{font-family:system-ui;max-width:420px;margin:60px auto;padding:0 20px}input,button{display:block;width:100%;padding:12px;margin:10px 0;box-sizing:border-box}button{background:#111;color:#fff;border:0;border-radius:8px;cursor:pointer}#error{color:#b91c1c}</style></head>
+<body>
+<h1>OmniPilot Demo Shop</h1>
+<p>Site de démonstration local (mêmes sélecteurs que SauceDemo).<br>
+Compte public de démo : <code>standard_user</code> / <code>secret_sauce</code></p>
+<form id="login-form">
+  <input id="user-name" placeholder="Username" autocomplete="username">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="login-button" type="submit">Login</button>
+  <p id="error"></p>
+</form>
+<script>
+document.getElementById('login-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const u = document.getElementById('user-name').value;
+  const p = document.getElementById('password').value;
+  if (u === 'standard_user' && p === 'secret_sauce') {
+    document.cookie = 'omnipilot_demo_session=active; path=/';
+    location.href = 'inventory.html';
+  } else {
+    document.getElementById('error').textContent = 'Identifiants invalides';
+  }
+});
+</script>
+</body></html>
