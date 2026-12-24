@@ -1,0 +1,55 @@
+Configuration (secrets masqués) : {'target_url': 'http://127.0.0.1:8765', 'username': 'standard_user', 'password': '***', 'headless': True, 'dry_run': False, 'database_path': '/home/hatch/workspace/omnipilot-support-agent/data/omnipilot.db', 'session_path': '/home/hatch/workspace/omnipilot-support-agent/data/session_state.json', 'has_llm_key': False}
+{"ts": "2026-12-20T23:30:09.386882+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "proxy navigateur configuré (valeur masquée)"}
+127.0.0.1 - - [20/Dec/2026 23:30:09] "GET / HTTP/1.1" 200 -
+{"ts": "2026-12-20T23:30:09.782606+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "navigation vers http://127.0.0.1:8765"}
+{"ts": "2026-12-20T23:30:09.876676+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape goto : la page de connexion (http://127.0.0.1:8765)", "run_id": 1, "url": "http://127.0.0.1:8765/"}
+{"ts": "2026-12-20T23:30:09.948451+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "champ rempli : #user-name"}
+{"ts": "2026-12-20T23:30:09.991536+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape fill : le champ « Username » avec votre identifiant", "run_id": 1, "url": "http://127.0.0.1:8765/"}
+{"ts": "2026-12-20T23:30:10.021458+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "champ rempli : #password (valeur masquée)"}
+{"ts": "2026-12-20T23:30:10.064255+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape fill : le champ « Password » (valeur masquée)", "run_id": 1, "url": "http://127.0.0.1:8765/"}
+127.0.0.1 - - [20/Dec/2026 23:30:10] "GET /inventory.html HTTP/1.1" 200 -
+{"ts": "2026-12-20T23:30:10.222138+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "clic effectué : #login-button (Login)"}
+{"ts": "2026-12-20T23:30:10.267191+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape click : le bouton « Login »", "run_id": 1, "url": "http://127.0.0.1:8765/inventory.html"}
+{"ts": "2026-12-20T23:30:10.342513+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape extract : le premier produit du catalogue : « Sauce Labs Backpack »", "run_id": 1, "url": "http://127.0.0.1:8765/inventory.html"}
+{"ts": "2026-12-20T23:30:10.392577+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "clic effectué : #add-to-cart-sauce-labs-backpack (Add to cart)"}
+{"ts": "2026-12-20T23:30:10.436435+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape click : « Add to cart » sous le Sauce Labs Backpack", "run_id": 1, "url": "http://127.0.0.1:8765/inventory.html"}
+127.0.0.1 - - [20/Dec/2026 23:30:10] "GET /cart.html HTTP/1.1" 200 -
+{"ts": "2026-12-20T23:30:10.494985+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "clic effectué : .shopping_cart_link (🛒)"}
+{"ts": "2026-12-20T23:30:10.538237+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape click : l'icône panier en haut à droite", "run_id": 1, "url": "http://127.0.0.1:8765/cart.html"}
+127.0.0.1 - - [20/Dec/2026 23:30:10] "GET /checkout-step-one.html HTTP/1.1" 200 -
+{"ts": "2026-12-20T23:30:10.641115+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "clic effectué : #checkout (Checkout)"}
+{"ts": "2026-12-20T23:30:10.685541+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape click : le bouton « Checkout »", "run_id": 1, "url": "http://127.0.0.1:8765/checkout-step-one.html"}
+{"ts": "2026-12-20T23:30:10.743965+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "champ rempli : #first-name"}
+{"ts": "2026-12-20T23:30:10.787992+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape fill : le champ « First Name » : Venoth", "run_id": 1, "url": "http://127.0.0.1:8765/checkout-step-one.html"}
+{"ts": "2026-12-20T23:30:10.807989+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "champ rempli : #last-name"}
+{"ts": "2026-12-20T23:30:10.852581+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape fill : le champ « Last Name » : RAJASEKARAN", "run_id": 1, "url": "http://127.0.0.1:8765/checkout-step-one.html"}
+{"ts": "2026-12-20T23:30:10.867807+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "champ rempli : #postal-code"}
+{"ts": "2026-12-20T23:30:10.910478+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape fill : le champ « Zip/Postal Code » : 75001", "run_id": 1, "url": "http://127.0.0.1:8765/checkout-step-one.html"}
+127.0.0.1 - - [20/Dec/2026 23:30:10] "GET /checkout-step-two.html HTTP/1.1" 200 -
+{"ts": "2026-12-20T23:30:11.003304+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "clic effectué : #continue (Continue)"}
+{"ts": "2026-12-20T23:30:11.049748+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape click : le bouton « Continue »", "run_id": 1, "url": "http://127.0.0.1:8765/checkout-step-two.html"}
+{"ts": "2026-12-20T23:30:11.124172+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape extract : le total affiché : « Total: 32,39 € »", "run_id": 1, "url": "http://127.0.0.1:8765/checkout-step-two.html"}
+{"ts": "2026-12-20T23:30:11.227080+00:00", "level": "WARNING", "logger": "omnipilot.safety", "message": "action critique détectée : action critique (high) : mot-clé critique « finish » détecté", "selector": "#finish", "url": "http://127.0.0.1:8765/checkout-step-two.html"}
+{"ts": "2026-12-20T23:30:11.227228+00:00", "level": "WARNING", "logger": "omnipilot.safety", "message": "action critique bloquée (politique deny-all) : Finish"}
+{"ts": "2026-12-20T23:30:11.277835+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "étape blocked : le bouton « Finish » (finalisation de commande)", "run_id": 1, "url": "http://127.0.0.1:8765/checkout-step-two.html"}
+{"ts": "2026-12-20T23:30:11.364778+00:00", "level": "INFO", "logger": "omnipilot.agent", "message": "parcours terminé : blocked (Parcours réussi jusqu'au récapitulatif ; le clic critique « Finish » a été bloqué sans confirmation (sécurité prouvée).)", "run_id": 1, "guide_id": 1}
+{"ts": "2026-12-20T23:30:11.386024+00:00", "level": "INFO", "logger": "omnipilot.browser", "message": "session sauvegardée (cookies + storage)"}
+
+Parcours #1 : blocked
+Parcours réussi jusqu'au récapitulatif ; le clic critique « Finish » a été bloqué sans confirmation (sécurité prouvée).
+  1. [goto] la page de connexion (http://127.0.0.1:8765)
+  2. [fill] le champ « Username » avec votre identifiant
+  3. [fill] le champ « Password » (valeur masquée)
+  4. [click] le bouton « Login »
+  5. [extract] le premier produit du catalogue : « Sauce Labs Backpack »
+  6. [click] « Add to cart » sous le Sauce Labs Backpack
+  7. [click] l'icône panier en haut à droite
+  8. [click] le bouton « Checkout »
+  9. [fill] le champ « First Name » : Venoth
+  10. [fill] le champ « Last Name » : RAJASEKARAN
+  11. [fill] le champ « Zip/Postal Code » : 75001
+  12. [click] le bouton « Continue »
+  13. [extract] le total affiché : « Total: 32,39 € »
+  14. [blocked] le bouton « Finish » (finalisation de commande)
+
+Guide GPS #1 enregistré en base (/home/hatch/workspace/omnipilot-support-agent/data/omnipilot.db) et exporté : /home/hatch/workspace/omnipilot-support-agent/examples/demo-guide-local.md
