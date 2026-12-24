@@ -47,14 +47,16 @@ img.shot { width:100%; border:1px solid #cbd5e1; border-radius:12px; margin:.6em
   <img class="logo" src="../omnipilot/static/logo-black.svg" alt="Logo de Venoth RAJASEKARAN">
   <h1>OmniPilot<br>Support Agent</h1>
   <div class="gold"></div>
-  <p class="sub">Mode d'emploi complet, clair et détaillé<br>pour tout le monde — du premier lancement<br>jusqu'à la création de vos propres parcours</p>
+  <p class="sub">Manuel complet — mode d'emploi clair et détaillé<br>pour tout le monde — du premier lancement<br>jusqu'à la création de vos propres parcours</p>
   <p class="author">Un outil de <strong>Venoth RAJASEKARAN</strong></p>
-  <span class="badge">Version 1.0.0 · Décembre 2026</span>
+  <span class="badge">Manuel complet · Version 1.0.0 · Décembre 2026</span>
   <p class="small" style="margin-top:14mm">Agent opérateur web autonome pour le support logiciel<br>
   Navigation Playwright · Sécurité critique · Guides GPS · browser-use optionnel</p>
 </div>
 
 <h2>Bienvenue — lisez ceci d'abord</h2>
+<div class="callout blue"><strong>📘 Vous débutez ? Lisez d'abord le Guide débutant</strong>
+Ce document est le <strong>Manuel complet</strong>, pour les utilisateurs à l'aise. Si vous installez OmniPilot pour la première fois, commencez par le <strong>Guide débutant</strong> (<code>docs/OmniPilot-Guide-Debutant.pdf</code>, source <code>docs/MANUEL-DEBUTANT.html</code>) : téléchargement, installation de Python et démarrage en double-clic, pas à pas et sans terminal. Revenez ensuite ici pour aller plus loin.</div>
 <p>Bienvenue dans le mode d'emploi d'<strong>OmniPilot Support Agent</strong>. Ce document a été écrit pour que <strong>n'importe qui</strong> puisse utiliser l'outil, même sans être développeur. Chaque notion technique est expliquée en mots simples, chaque commande est donnée exactement comme il faut la taper, et chaque écran est décrit.</p>
 <p>Si vous êtes pressé, lisez seulement le <strong>chapitre 3 (Démarrage en 10 minutes)</strong> et le <strong>chapitre 5 (Utiliser l'interface web)</strong>. Si vous voulez tout comprendre — y compris comment l'outil a été fabriqué, module par module — lisez le manuel entier : il est fait pour ça.</p>
 <div class="callout green"><strong>La promesse d'OmniPilot, en une phrase</strong>
@@ -166,6 +168,7 @@ Mettez <code>OMNIPILOT_HEADLESS=false</code> : vous verrez le navigateur s'ouvri
 
 <h2>5. Utiliser l'interface web</h2>
 <p>Lancez le serveur (<code>python -m omnipilot.cli serve --port 8000</code>) et ouvrez <code>http://127.0.0.1:8000</code>. Voici l'écran que vous obtenez, exactement tel qu'il a été capturé pendant les tests :</p>
+<img class="shot" src="../examples/interface-omnipilot.png" alt="Interface web d'OmniPilot Support Agent">
 <p class="caption">L'interface d'OmniPilot : en-tête avec le logo de Venoth RAJASEKARAN, quatre cartes de travail, pied de page signé.</p>
 <h3>L'en-tête</h3>
 <p>À gauche, le logo et le titre. À droite, un badge vert <strong>« ● ok · v1.0.0 »</strong> : il signifie que le serveur répond et que tout va bien. S'il indique « hors ligne », le serveur n'est pas lancé ou a été arrêté.</p>
