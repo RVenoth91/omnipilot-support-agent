@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<title>OmniPilot Support Agent — Guide débutant</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+* { box-sizing:border-box; }
+body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:#1e293b; line-height:1.6; font-size:11pt; }
+h1 { font-size:28pt; color:#0f172a; line-height:1.15; margin:.2em 0; }
+h2 { font-size:18pt; color:#0f172a; border-bottom:3px solid #f59e0b; padding-bottom:.25em; margin-top:1.4em; page-break-after:avoid; }
+h3 { font-size:13.5pt; color:#0f172a; margin-top:1.1em; page-break-after:avoid; }
+p { margin:.55em 0; } ul,ol { margin:.4em 0 .8em 1.2em; padding:0; } li { margin:.35em 0; }
+code { font-family:Consolas,"Courier New",monospace; background:#f1f5f9; padding:.08em .35em; border-radius:4px; font-size:10pt; }
+pre { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:10px; font-family:Consolas,"Courier New",monospace;
+  font-size:9.5pt; line-height:1.55; white-space:pre-wrap; word-break:break-word; page-break-inside:avoid; }
+table { width:100%; border-collapse:collapse; margin:.8em 0; font-size:10pt; }
+th { background:#0f172a; color:#fff; text-align:left; padding:7px 9px; }
+td { border-bottom:1px solid #e2e8f0; padding:7px 9px; vertical-align:top; }
+tr:nth-child(even) td { background:#f8fafc; }
+.cover { text-align:center; padding-top:34mm; page-break-after:always; }
+.cover img.logo { width:150px; }
+.cover .sub { font-size:15pt; color:#475569; margin-top:.6em; }
+.cover .author { margin-top:20mm; font-size:12pt; }
+.cover .badge { display:inline-block; margin-top:8mm; background:#16a34a; color:#fff; padding:7px 18px; border-radius:999px; font-size:10.5pt; font-weight:700; }
+.cover .gold { width:70mm; height:4px; background:#f59e0b; margin:8mm auto 0; border-radius:2px; }
+.callout { border-left:5px solid #f59e0b; background:#fffbeb; padding:10px 14px; border-radius:0 10px 10px 0; margin:1em 0; page-break-inside:avoid; }
+.callout.blue { border-color:#2563eb; background:#eff6ff; }
+.callout.green { border-color:#16a34a; background:#f0fdf4; }
+.callout.red { border-color:#dc2626; background:#fef2f2; }
+.callout strong:first-child { display:block; margin-bottom:.2em; }
+.card { border:1px solid #e2e8f0; border-radius:12px; padding:12px 16px; margin:.8em 0; page-break-inside:avoid; }
+img.shot { width:100%; border:1px solid #cbd5e1; border-radius:12px; margin:.6em 0; }
+.caption { text-align:center; color:#64748b; font-size:9pt; margin-top:-.2em; }
+.toc li { margin:.5em 0; } .toc b { color:#0f172a; }
+.step { display:flex; gap:12px; margin:1em 0; page-break-inside:avoid; }
+.step .n { flex:0 0 32px; height:32px; border-radius:50%; background:#16a34a; color:#fff; text-align:center; line-height:32px; font-weight:700; font-size:13pt; }
+.step .t { flex:1; } .step .t strong { color:#0f172a; }
+.result { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:6px 10px; margin-top:.4em; font-size:10pt; }
+.result::before { content:"✅ Vous devez voir : "; font-weight:700; color:#166534; }
+.kbd { background:#0f172a; color:#fff; padding:.1em .5em; border-radius:5px; font-family:Consolas,monospace; font-size:9.5pt; }
+.small { font-size:9pt; color:#64748b; }
+.check li { list-style:none; } .check { margin-left:.2em; }
+/* Fenêtres schématiques (dessins simplifiés, pas des captures d'écran) */
+.window { border:2px solid #94a3b8; border-radius:12px; overflow:hidden; margin:.8em 0; page-break-inside:avoid; background:#fff; }
+.winbar { background:#e2e8f0; padding:7px 12px; font-size:9.5pt; color:#334155; font-weight:700; }
+.winbar .dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+.winbody { padding:14px 16px; }
+.mock-btn { display:inline-block; background:#16a34a; color:#fff; font-weight:700; padding:7px 16px; border-radius:8px; }
+.mock-btn.grey { background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; }
+.mock-check { display:inline-block; width:18px; height:18px; border:2px solid #16a34a; border-radius:4px; color:#16a34a; font-weight:900; text-align:center; line-height:16px; vertical-align:-3px; background:#f0fdf4; }
+.mock-file { display:inline-block; background:#fffbeb; border:1px solid #f59e0b; border-radius:8px; padding:5px 12px; font-family:Consolas,monospace; font-size:10pt; margin:2px 0; }
+.arrow { color:#d97706; font-weight:900; }
+.schema-note { font-size:8.5pt; color:#64748b; text-align:center; margin-top:-.4em; }
+</style></head><body>
+
+<div class="cover">
+  <img class="logo" src="../omnipilot/static/logo-black.svg" alt="Logo de Venoth RAJASEKARAN">
+  <h1>OmniPilot<br>Support Agent</h1>
+  <div class="gold"></div>
+  <p class="sub">Guide débutant — pas à pas, en double-clic<br>De zéro à votre premier parcours,<br>sans taper de commandes</p>
+  <p class="author">Un outil de <strong>Venoth RAJASEKARAN</strong></p>
+  <span class="badge">🌱 Guide débutant · Décembre 2026</span>
+  <p class="small" style="margin-top:14mm">Aucune connaissance technique requise<br>
+  Téléchargement · Python · Double-clic · Premier parcours · Dépannage simple</p>
+</div>
+
+<h2>Bienvenue — vous êtes au bon endroit</h2>
+<p>Ce guide est fait pour vous si vous installez OmniPilot <strong>pour la première fois</strong>, même si vous n'avez jamais programmé. On avance <strong>une étape à la fois</strong>, avec des gestes simples : télécharger, dézipper, double-cliquer. À chaque étape, on vous dit <strong>ce que vous devez voir</strong> pour savoir que ça a marché.</p>
+<div class="callout blue"><strong>📚 Deux manuels, deux niveaux</strong>
+Vous lisez le <strong>Guide débutant</strong> : le chemin le plus simple, en double-clic. Quand vous serez à l'aise, le <strong>Manuel complet</strong> (<code>docs/OmniPilot-Mode-d-emploi.pdf</code>) va plus loin : configuration ligne par ligne, ligne de commande, sécurité en détail, création de vos propres parcours. Les deux manuels décrivent le même outil — commencez ici, continuez là-bas.</div>
+<div class="callout green"><strong>La promesse d'OmniPilot, en une phrase</strong>
+OmniPilot navigue à votre place dans une application web, remplit les formulaires et clique sur les boutons — mais il <strong>ne fait jamais rien d'irréversible sans votre accord</strong>, et il transforme chaque parcours en <strong>guide clair étape par étape</strong>.</div>
+
+<h3>Sommaire</h3>
+<ol class="toc">
+<li><b>C'est quoi, OmniPilot ?</b> — l'idée, en mots simples</li>
+<li><b>Ce qu'il vous faut</b> — avant de commencer</li>
+<li><b>Télécharger OmniPilot</b> — depuis GitHub ou le fichier zip</li>
+<li><b>Installer Python 3.12</b> — le seul logiciel à installer, pas à pas</li>
+<li><b>Démarrer en double-clic</b> — l'installation se fait toute seule</li>
+<li><b>Votre premier tour de l'interface</b> — les 4 cartes, en image</li>
+<li><b>Lancer votre premier parcours</b> — et répondre à la demande de confirmation</li>
+<li><b>Vérifier que tout fonctionne</b> — le bouton « BRAVO »</li>
+<li><b>Si ça bloque, regardez ici</b> — les problèmes fréquents, en langage simple</li>
+<li><b>Aller plus loin</b> — sécurité de base et Manuel complet</li>
+</ol>
+
+<h2>1. C'est quoi, OmniPilot ?</h2>
+<p>Imaginez un collègue très méthodique qui utilise un navigateur internet à votre place : il se connecte à un site, clique dans les menus, remplit un formulaire, lit les informations affichées… et il note chaque étape pour vous laisser un <strong>guide du chemin parcouru</strong>, comme un GPS.</p>
+<p>Sa règle d'or : devant un bouton dangereux — <em>Envoyer, Payer, Supprimer, Valider définitivement</em> — il <strong>s'arrête et vous demande la permission</strong>. Sans votre « oui », il ne clique pas. C'est ce qui le rend sûr à utiliser.</p>
+<div class="card"><strong>Exemple concret, celui de la démonstration fournie :</strong> OmniPilot se connecte à un site d'entraînement (SauceDemo), met un produit dans le panier, remplit le formulaire de commande… puis s'arrête juste avant le bouton final « Finish » et vous demande quoi faire. Vous voyez tout, vous décidez de tout.</div>
+
+<h2>2. Ce qu'il vous faut</h2>
+<table>
+<tr><th>Il vous faut</th><th>Détail</th></tr>
+<tr><td>Un ordinateur</td><td>Windows, Mac ou Linux. OmniPilot tourne sur votre machine, vos données restent chez vous.</td></tr>
+<tr><td>Une connexion internet</td><td>Uniquement pour télécharger OmniPilot, Python et, au premier lancement, ses composants. Ensuite, l'interface fonctionne en local.</td></tr>
+<tr><td>Python 3.12</td><td>Le langage dans lequel OmniPilot est écrit. Gratuit, installé une seule fois — le chapitre 4 vous guide.</td></tr>
+<tr><td>Environ 10 minutes</td><td>La première installation prend quelques minutes. Les lancements suivants sont presque immédiats.</td></tr>
+</table>
+<div class="callout"><strong>Vous n'avez pas besoin de :</strong> savoir programmer, taper des commandes, créer un compte, ou payer quoi que ce soit. Si un mot technique apparaît, il est expliqué sur place.</div>
+
+<h2>3. Télécharger OmniPilot</h2>
+<p>Deux chemins possibles. <strong>Le plus simple : GitHub.</strong> C'est le site où le projet est publié publiquement par son auteur.</p>
+
+<h3>Chemin A — Depuis GitHub (recommandé)</h3>
+<div class="step"><div class="n">1</div><div class="t"><strong>Ouvrez la page du projet</strong> dans votre navigateur :<br>
+<code>https://github.com/RVenoth91/omnipilot-support-agent</code>
+<div class="result">la page « omnipilot-support-agent » avec le logo et la description du projet.</div></div></div>
+<div class="step"><div class="n">2</div><div class="t"><strong>Cliquez sur le bouton vert « Code »</strong>, puis sur <strong>« Download ZIP »</strong> dans le petit menu qui s'ouvre.
+<div class="window"><div class="winbar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>github.com/RVenoth91/omnipilot-support-agent</div>
+<div class="winbody"><span class="mock-btn">&lt;&gt; Code ▾</span> <span class="arrow">→ cliquez ici, puis :</span><br><br>
+<span class="mock-btn grey">⬇ Download ZIP</span></div></div>
+<p class="schema-note">Schéma simplifié de la page GitHub (ce n'est pas une capture d'écran).</p>
+<div class="result">un fichier <code>omnipilot-support-agent-main.zip</code> se télécharge (en bas de votre navigateur ou dans le dossier « Téléchargements »).</div></div></div>
+<div class="step"><div class="n">3</div><div class="t"><strong>Dézippez le fichier.</strong> Sur <strong>Windows</strong> : clic droit sur le fichier zip → « Extraire tout… » → « Extraire ». Sur <strong>Mac</strong> : double-cliquez simplement sur le fichier zip. Sur <strong>Linux</strong> : clic droit → « Extraire ici ».
+<div class="result">un dossier nommé <code>omnipilot-support-agent-main</code> (ou <code>omnipilot-support-agent</code>). C'est <strong>dans ce dossier</strong> que tout se passera.</div></div></div>
+
+<h3>Chemin B — On vous a donné le fichier zip</h3>
+<p>Si on vous a transmis directement le fichier <code>omnipilot-support-agent.zip</code>, dézippez-le exactement comme à l'étape 3 ci-dessus, où vous voulez (par exemple sur le Bureau). Vous obtenez le dossier <code>omnipilot-support-agent</code>.</p>
+
+<div class="callout red"><strong>⚠️ L'erreur n°1 des débutants</strong>
+Ne lancez rien <em>à l'intérieur</em> du fichier zip sans le dézipper d'abord : ça ne fonctionnera pas. Dézippez toujours, puis ouvrez le dossier obtenu. Vous devez y voir des fichiers comme <span class="mock-file">DEMARRER-Windows.bat</span> <span class="mock-file">README.md</span> <span class="mock-file">DEMARRAGE-RAPIDE.txt</span>.</div>
+
+<h2>4. Installer Python 3.12</h2>
+<p>Python est le seul logiciel à installer avant OmniPilot. C'est gratuit, officiel, et à faire <strong>une seule fois</strong>. Prenez votre temps sur ce chapitre : c'est là que se joue presque tout.</p>
+
+<h3>Sur Windows</h3>
+<div class="step"><div class="n">1</div><div class="t"><strong>Allez sur le site officiel :</strong> <code>https://www.python.org/downloads/</code> puis cliquez sur le gros bouton de téléchargement de <strong>Python 3.12</strong> (le site propose automatiquement la version pour Windows).
+<div class="result">un fichier du type <code>python-3.12.x-amd64.exe</code> se télécharge.</div></div></div>
+<div class="step"><div class="n">2</div><div class="t"><strong>Double-cliquez sur le fichier téléchargé.</strong> Une fenêtre d'installation s'ouvre. <strong>Avant tout clic</strong>, regardez en bas de cette fenêtre : il y a une case <strong>« Add Python to PATH »</strong>. <strong>Cochez-la.</strong> C'est l'étape la plus importante de tout ce guide.
+<div class="window"><div class="winbar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>Install Python 3.12</div>
+<div class="winbody"><strong>Install Python 3.12</strong><br><br>
+<span class="mock-btn grey">Install Now</span><br><br>
+<span class="mock-check">✓</span> <strong>Add Python to PATH</strong> <span class="arrow">← cochez cette case !</span></div></div>
+<p class="schema-note">Schéma simplifié de la fenêtre d'installation (ce n'est pas une capture d'écran).</p></div></div>
+<div class="step"><div class="n">3</div><div class="t"><strong>Cliquez sur « Install Now »</strong> et laissez l'installation se terminer. Si Windows demande l'autorisation (« Voulez-vous autoriser cette application… ? »), cliquez sur <strong>« Oui »</strong>.
+<div class="result">un message « Setup was successful ». Cliquez sur « Close ».</div></div></div>
+<div class="callout"><strong>Vous avez oublié de cocher « Add Python to PATH » ?</strong>
+Pas de panique, rien n'est cassé. Relancez le même fichier d'installation, choisissez « Modify », cochez la case, et validez. Ou désinstallez Python puis réinstallez-le en cochant la case cette fois. Le chapitre 9 explique aussi ce cas.</div>
+
+<h3>Sur Mac</h3>
+<div class="step"><div class="n">1</div><div class="t">Allez sur <code>https://www.python.org/downloads/</code> et téléchargez <strong>Python 3.12</strong> pour macOS.</div></div>
+<div class="step"><div class="n">2</div><div class="t">Ouvrez le fichier téléchargé (en <code>.pkg</code>) et cliquez sur <strong>« Continuer »</strong> jusqu'au bout, en acceptant les étapes proposées. Sur Mac, il n'y a <strong>pas</strong> de case « Add Python to PATH » : rien de spécial à cocher.
+<div class="result">un message indiquant que l'installation a réussi. Fermez l'installateur.</div></div></div>
+
+<h3>Sur Linux</h3>
+<p>Python 3 est presque toujours déjà installé. Si ce n'est pas le cas, installez-le avec le gestionnaire de paquets de votre distribution (par exemple <code>sudo apt install python3 python3-venv</code> sur Ubuntu/Debian), ou depuis <code>python.org</code>.</p>
+
+<h3>Vérifier que Python est bien là (optionnel)</h3>
+<p>Ce n'est pas obligatoire : le lanceur du chapitre 5 vérifiera pour vous et vous dira clairement si Python manque. Si vous voulez vérifier vous-même : sur Windows, ouvrez le menu Démarrer, tapez <code>cmd</code>, Entrée, puis tapez <code>python --version</code> et Entrée. Sur Mac/Linux, ouvrez l'application « Terminal » et tapez <code>python3 --version</code>.</p>
+<div class="result">une ligne du type <code>Python 3.12.x</code>. Si vous voyez un message d'erreur à la place, retournez à l'étape de la case « Add Python to PATH » (Windows) ou réinstallez Python.</div>
+
+<h2>5. Démarrer en double-clic</h2>
+<p>C'est le moment facile : <strong>un double-clic, et tout s'installe tout seul</strong> la première fois.</p>
+
+<div class="step"><div class="n">1</div><div class="t"><strong>Ouvrez le dossier d'OmniPilot</strong> (celui obtenu au chapitre 3).</div></div>
+<div class="step"><div class="n">2</div><div class="t"><strong>Double-cliquez sur le fichier de démarrage de votre ordinateur :</strong>
+<table>
+<tr><th>Votre ordinateur</th><th>Fichier à double-cliquer</th></tr>
+<tr><td>Windows</td><td><span class="mock-file">DEMARRER-Windows.bat</span></td></tr>
+<tr><td>Mac</td><td><span class="mock-file">DEMARRER-Mac.command</span></td></tr>
+<tr><td>Linux</td><td><span class="mock-file">DEMARRER-Linux.sh</span></td></tr>
+</table>
+<div class="callout"><strong>Windows affiche un écran bleu « Windows a protégé votre ordinateur » ?</strong>
+C'est normal pour un fichier téléchargé. Cliquez sur <strong>« Informations complémentaires »</strong>, puis sur <strong>« Exécuter quand même »</strong>. Sur Mac, si le fichier refuse de s'ouvrir : clic droit dessus → « Ouvrir » → « Ouvrir ».</div></div></div>
+<div class="step"><div class="n">3</div><div class="t"><strong>Laissez la fenêtre noire travailler.</strong> Au premier lancement, elle installe tout, en 4 étapes numérotées. Cela prend <strong>quelques minutes</strong> : c'est normal, ne fermez pas la fenêtre.
+<div class="window"><div class="winbar" style="background:#0f172a;color:#e2e8f0">OmniPilot Support Agent - Venoth RAJASEKARAN</div>
+<div class="winbody" style="background:#0f172a;color:#e2e8f0;font-family:Consolas,monospace;font-size:10pt">
+============================================================<br>
+&nbsp;&nbsp;OmniPilot Support Agent - par Venoth RAJASEKARAN<br>
+============================================================<br><br>
+[1/4] Creation de l'environnement Python...<br>
+[2/4] Installation des bibliotheques...<br>
+[3/4] Installation du navigateur Chromium...<br>
+[4/4] Demarrage de l'interface...</div></div>
+<p class="schema-note">Schéma simplifié de la fenêtre de démarrage (ce n'est pas une capture d'écran).</p>
+<div class="result">les étapes [1/4] à [4/4] défilent, puis votre navigateur s'ouvre <strong>tout seul</strong> sur l'interface OmniPilot.</div></div></div>
+<div class="step"><div class="n">4</div><div class="t"><strong>Laissez la fenêtre noire ouverte</strong> pendant que vous utilisez OmniPilot : c'est elle qui fait tourner l'outil. Pour arrêter OmniPilot, fermez simplement cette fenêtre.
+<div class="result">l'interface est visible dans votre navigateur, à l'adresse <code>http://127.0.0.1:8000</code>. Cette adresse veut dire « sur votre propre ordinateur » : rien n'est publié sur internet.</div></div></div>
+
+<div class="callout green"><strong>🎉 Et les fois suivantes ?</strong>
+Double-cliquez le même fichier : l'installation est déjà faite, l'interface s'ouvre en quelques secondes. C'est tout. Gardez le dossier au même endroit pour que tout continue de fonctionner.</div>
+<div class="callout"><strong>Le navigateur ne s'est pas ouvert tout seul ?</strong>
+Ouvrez votre navigateur habituel et tapez vous-même l'adresse <code>http://127.0.0.1:8000</code> dans la barre d'adresse, puis Entrée. Si la page ne répond pas, vérifiez que la fenêtre noire est toujours ouverte et a bien atteint l'étape [4/4] — sinon, chapitre 9.</div>
+
+<h2>6. Votre premier tour de l'interface</h2>
+<p>Voici l'écran que vous obtenez, exactement tel qu'il a été capturé pendant les tests :</p>
+<img class="shot" src="../examples/interface-omnipilot.png" alt="Interface web d'OmniPilot Support Agent">
+<p class="caption">L'interface d'OmniPilot : le logo de Venoth RAJASEKARAN en haut, quatre cartes de travail.</p>
+<table>
+<tr><th>Zone</th><th>À quoi ça sert</th></tr>
+<tr><td><strong>En haut</strong> : logo + badge vert « ● ok »</td><td>Le badge vert signifie que tout fonctionne. S'il indique « hors ligne », la fenêtre noire a été fermée : relancez le double-clic.</td></tr>
+<tr><td><strong>🚀 Lancer un parcours</strong></td><td>Le bouton de départ : choisissez un parcours et cliquez sur « Lancer l'agent ».</td></tr>
+<tr><td><strong>⚠️ Actions critiques en attente</strong></td><td>La carte jaune de la sécurité : quand OmniPilot s'arrête devant un bouton dangereux, sa demande de permission apparaît ici.</td></tr>
+<tr><td><strong>🧭 Parcours récents</strong></td><td>L'historique de ce que l'agent a fait, étape par étape.</td></tr>
+<tr><td><strong>📖 Guides GPS générés</strong></td><td>Les guides du chemin parcouru, à lire et à partager.</td></tr>
+</table>
+<div class="callout blue"><strong>On ne vous demandera jamais votre mot de passe dans cette page.</strong>
+C'est voulu : les identifiants vivent dans un fichier de réglages sur votre ordinateur (le fichier <code>.env</code>, expliqué dans le Manuel complet), jamais dans un formulaire web.</div>
+
+<h2>7. Lancer votre premier parcours</h2>
+<div class="step"><div class="n">1</div><div class="t">Dans la carte <strong>« 🚀 Lancer un parcours »</strong>, laissez le parcours de démonstration sélectionné, puis cliquez sur <strong>« Lancer l'agent »</strong>.</div></div>
+<div class="step"><div class="n">2</div><div class="t"><strong>Regardez la carte « 🧭 Parcours récents »</strong> : les étapes apparaissent au fur et à mesure — connexion, catalogue, panier, formulaire… La page se met à jour toute seule.</div></div>
+<div class="step"><div class="n">3</div><div class="t"><strong>Le moment important :</strong> arrivé devant le bouton final « Finish » (celui qui validerait la commande), OmniPilot <strong>s'arrête</strong>. La demande apparaît dans la carte jaune <strong>« ⚠️ Actions critiques en attente »</strong>, avec le bouton concerné et la raison de l'arrêt.
+<div class="result">deux boutons : <strong>« Confirmer l'exécution »</strong> et <strong>« Refuser »</strong>. C'est vous qui décidez.</div></div></div>
+<div class="step"><div class="n">4</div><div class="t">Pour ce premier essai, cliquez sur <strong>« Refuser »</strong> : le parcours se termine proprement, sans rien valider. (Si vous ne répondez pas pendant 5 minutes, c'est un refus automatique : rien ne peut se produire tout seul.)</div></div>
+<div class="step"><div class="n">5</div><div class="t">Allez voir la carte <strong>« 📖 Guides GPS générés »</strong> et cliquez sur le guide qui vient d'être créé : c'est le chemin complet, étape par étape, prêt à copier et à envoyer à quelqu'un.
+<div class="result">vous venez de faire tourner OmniPilot de bout en bout, en sécurité. 🎉</div></div></div>
+<div class="callout"><strong>À propos des identifiants de la démo</strong>
+La démonstration utilise le site d'entraînement SauceDemo avec ses identifiants <strong>publics</strong> (<code>standard_user</code>), faits pour être partagés. Ce ne sont pas vos identifiants personnels. Pour utiliser OmniPilot sur un vrai logiciel, vous mettrez vos propres identifiants dans le fichier <code>.env</code> — le Manuel complet explique comment, ligne par ligne. Ne partagez jamais ce fichier.</div>
+
+<h2>8. Vérifier que tout fonctionne</h2>
+<p>OmniPilot contient <strong>24 tests automatiques</strong> qui vérifient son comportement, dont le blocage des actions dangereuses sans permission. Sur Windows, vous pouvez les lancer en double-clic :</p>
+<div class="step"><div class="n">1</div><div class="t">Dans le dossier d'OmniPilot, double-cliquez sur <span class="mock-file">TESTER-Windows.bat</span> (après avoir démarré OmniPilot au moins une fois, chapitre 5).</div></div>
+<div class="step"><div class="n">2</div><div class="t">Laissez la fenêtre travailler quelques secondes.
+<div class="result">un grand message vert : <strong>« BRAVO : TOUS LES TESTS SONT REUSSIS ! »</strong> Tout fonctionne sur votre ordinateur.</div></div></div>
+<p>Bon à savoir : ces mêmes tests tournent aussi <strong>automatiquement sur GitHub</strong> à chaque mise à jour du projet public <code>github.com/RVenoth91/omnipilot-support-agent</code> — c'est une preuve publique et permanente que l'outil fonctionne.</p>
+
+<h2>9. Si ça bloque, regardez ici</h2>
+<p>Respirez : presque tous les blocages sont connus et se règlent en une minute. Trouvez votre situation dans la colonne de gauche, faites ce qui est écrit à droite.</p>
+<table>
+<tr><th>Ce qui se passe</th><th>Ce qu'il faut faire</th></tr>
+<tr><td>« Python est introuvable sur cet ordinateur »</td><td>Python n'est pas installé, ou la case « Add Python to PATH » n'a pas été cochée (Windows). Refaites le chapitre 4 tranquillement, puis double-cliquez à nouveau le fichier de démarrage.</td></tr>
+<tr><td>Windows affiche un écran bleu de protection</td><td>Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». C'est normal pour un fichier téléchargé.</td></tr>
+<tr><td>Sur Mac, le fichier refuse de s'ouvrir</td><td>Clic droit sur <code>DEMARRER-Mac.command</code> → « Ouvrir » → « Ouvrir ».</td></tr>
+<tr><td>La fenêtre noire se ferme tout de suite</td><td>Le plus souvent : vous avez lancé le fichier depuis l'intérieur du zip, sans dézipper. Dézippez d'abord (chapitre 3), puis lancez depuis le dossier dézippé.</td></tr>
+<tr><td>L'installation semble bloquée à [2/4] ou [3/4]</td><td>C'est l'étape la plus longue (téléchargements). Attendez quelques minutes, vérifiez votre connexion internet, et ne fermez pas la fenêtre. Si un message d'erreur rouge apparaît, copiez-le en entier : il dit exactement ce qui manque.</td></tr>
+<tr><td>Le navigateur ne s'ouvre pas tout seul</td><td>Ouvrez votre navigateur et tapez <code>http://127.0.0.1:8000</code> dans la barre d'adresse. Vérifiez aussi que la fenêtre noire est toujours ouverte.</td></tr>
+<tr><td>« Ce site est inaccessible » sur 127.0.0.1:8000</td><td>OmniPilot n'est pas démarré : double-cliquez le fichier de démarrage et attendez l'étape [4/4]. Si la fenêtre noire parle d'un port déjà utilisé, fermez les anciennes fenêtres OmniPilot et relancez.</td></tr>
+<tr><td>Le badge en haut indique « hors ligne »</td><td>La fenêtre noire a été fermée. Relancez le double-clic, puis rechargez la page du navigateur.</td></tr>
+<tr><td>Le parcours se termine avec « blocked »</td><td>Ce n'est pas une panne : c'est la sécurité qui a bloqué un bouton dangereux sans votre permission. Regardez la carte jaune et confirmez seulement si vous voulez vraiment cette action.</td></tr>
+<tr><td>« OmniPilot n'est pas encore installé » (tests)</td><td>Vous avez double-cliqué <code>TESTER-Windows.bat</code> avant le premier démarrage. Lancez d'abord <code>DEMARRER-Windows.bat</code> jusqu'au bout, puis les tests.</td></tr>
+<tr><td>Un test échoue (message rouge)</td><td>Copiez tout le texte affiché dans la fenêtre et envoyez-le à la personne qui vous a donné OmniPilot : il contient le diagnostic exact.</td></tr>
+<tr><td>Je ne retrouve plus le dossier</td><td>Cherchez « omnipilot » dans la barre de recherche de Windows ou du Mac. Astuce : créez un raccourci du fichier de démarrage sur votre Bureau (clic droit → « Envoyer vers » → « Bureau »).</td></tr>
+</table>
+<div class="callout green"><strong>Le réflexe qui aide toujours</strong>
+Notez ou photographiez le <strong>message exact</strong> affiché à l'écran avant de fermer quoi que ce soit. Avec ce message, n'importe quelle personne qui connaît OmniPilot peut vous dire précisément quoi corriger — et le Manuel complet a un chapitre de dépannage détaillé.</div>
+
+<h2>10. Aller plus loin</h2>
+<h3>Les 3 règles de sécurité à retenir</h3>
+<ol>
+<li><strong>Ne partagez jamais le fichier <code>.env</code></strong> ni le dossier <code>data/</code> : ils contiennent vos identifiants et votre session de connexion.</li>
+<li><strong>Lisez la demande avant de confirmer</strong> une action critique : quel bouton, quel risque, quelle page.</li>
+<li><strong>Commencez en douceur</strong> sur un vrai logiciel : case « Mode dry-run » cochée (simulation, aucun clic dangereux réel) pour les premiers essais.</li>
+</ol>
+<h3>La suite de votre parcours</h3>
+<p>Vous savez maintenant télécharger, installer, démarrer, lancer un parcours et vérifier les tests. Quand vous voudrez aller plus loin — brancher OmniPilot sur votre propre logiciel, régler la configuration, utiliser la ligne de commande ou la couche IA optionnelle — ouvrez le <strong>Manuel complet</strong> (<code>docs/OmniPilot-Mode-d-emploi.pdf</code>). Il reprend tout, en détail, y compris comment l'outil a été fabriqué.</p>
+<div class="card"><h3 style="margin-top:0">✅ Votre checklist de réussite</h3>
+<ul class="check">
+<li>☐ OmniPilot téléchargé et dézippé</li>
+<li>☐ Python 3.12 installé (case « Add Python to PATH » cochée sur Windows)</li>
+<li>☐ Démarrage en double-clic réussi, interface ouverte</li>
+<li>☐ Premier parcours lancé, demande de confirmation vue et refusée</li>
+<li>☐ Guide GPS lu dans l'interface</li>
+<li>☐ Tests vérifiés : « BRAVO » (Windows) ou badge vert sur GitHub</li>
+</ul></div>
+<div class="callout green"><strong>Le mot de la fin</strong>
+Vous avez fait le plus dur : le premier lancement. À partir de maintenant, OmniPilot démarre en un double-clic, travaille à votre place, et s'arrête toujours avant le geste irréversible pour vous demander votre avis. Bienvenue à bord, et bon pilotage !
+<br><br><strong>Venoth RAJASEKARAN</strong> — OmniPilot Support Agent © 2026. Projet public : <code>https://github.com/RVenoth91/omnipilot-support-agent</code> (voir le fichier LICENSE du projet).</div>
+</body></html>
