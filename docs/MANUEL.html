@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<title>OmniPilot Support Agent — Mode d'emploi complet</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+* { box-sizing:border-box; }
+body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:#1e293b; line-height:1.55; font-size:10.5pt; }
+h1 { font-size:26pt; color:#0f172a; line-height:1.15; margin:.2em 0; }
+h2 { font-size:17pt; color:#0f172a; border-bottom:3px solid #f59e0b; padding-bottom:.25em; margin-top:1.4em; page-break-after:avoid; }
+h3 { font-size:13pt; color:#0f172a; margin-top:1.1em; page-break-after:avoid; }
+h4 { font-size:11pt; color:#334155; margin-bottom:.3em; }
+p { margin:.55em 0; } ul,ol { margin:.4em 0 .8em 1.2em; padding:0; } li { margin:.3em 0; }
+code { font-family:Consolas,"Courier New",monospace; background:#f1f5f9; padding:.08em .35em; border-radius:4px; font-size:9.5pt; }
+pre { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:10px; font-family:Consolas,"Courier New",monospace;
+  font-size:9pt; line-height:1.5; white-space:pre-wrap; word-break:break-word; page-break-inside:avoid; }
+pre .c { color:#94a3b8; }
+table { width:100%; border-collapse:collapse; margin:.8em 0; font-size:9.5pt; }
+th { background:#0f172a; color:#fff; text-align:left; padding:7px 9px; }
+td { border-bottom:1px solid #e2e8f0; padding:6px 9px; vertical-align:top; }
+tr:nth-child(even) td { background:#f8fafc; }
+.cover { text-align:center; padding-top:38mm; page-break-after:always; }
+.cover img.logo { width:150px; }
+.cover .sub { font-size:14pt; color:#475569; margin-top:.6em; }
+.cover .author { margin-top:22mm; font-size:12pt; }
+.cover .badge { display:inline-block; margin-top:8mm; background:#0f172a; color:#fff; padding:7px 18px; border-radius:999px; font-size:10pt; }
+.cover .gold { width:70mm; height:4px; background:#f59e0b; margin:8mm auto 0; border-radius:2px; }
+.callout { border-left:5px solid #f59e0b; background:#fffbeb; padding:10px 14px; border-radius:0 10px 10px 0; margin:1em 0; page-break-inside:avoid; }
+.callout.blue { border-color:#2563eb; background:#eff6ff; }
+.callout.green { border-color:#16a34a; background:#f0fdf4; }
+.callout.red { border-color:#dc2626; background:#fef2f2; }
+.callout strong:first-child { display:block; margin-bottom:.2em; }
+.card { border:1px solid #e2e8f0; border-radius:12px; padding:12px 16px; margin:.8em 0; background:#fff; page-break-inside:avoid; }
+.grid2 { display:flex; gap:12px; } .grid2 > div { flex:1; }
+img.shot { width:100%; border:1px solid #cbd5e1; border-radius:12px; margin:.6em 0; }
+.caption { text-align:center; color:#64748b; font-size:9pt; margin-top:-.2em; }
+.toc li { margin:.45em 0; } .toc b { color:#0f172a; }
+.step { display:flex; gap:12px; margin:.9em 0; page-break-inside:avoid; }
+.step .n { flex:0 0 30px; height:30px; border-radius:50%; background:#0f172a; color:#fff; text-align:center; line-height:30px; font-weight:700; }
+.step .t { flex:1; } .step .t strong { color:#0f172a; }
+.kbd { background:#0f172a; color:#fff; padding:.1em .5em; border-radius:5px; font-family:Consolas,monospace; font-size:9pt; }
+.small { font-size:9pt; color:#64748b; }
+.pagebreak { page-break-before:always; }
+.check li { list-style:none; } .check { margin-left:.2em; }
+</style></head><body>
+
+<div class="cover">
+  <img class="logo" src="../omnipilot/static/logo-black.svg" alt="Logo de Venoth RAJASEKARAN">
+  <h1>OmniPilot<br>Support Agent</h1>
+  <div class="gold"></div>
+  <p class="sub">Mode d'emploi complet, clair et détaillé<br>pour tout le monde — du premier lancement<br>jusqu'à la création de vos propres parcours</p>
+  <p class="author">Un outil de <strong>Venoth RAJASEKARAN</strong></p>
+  <span class="badge">Version 1.0.0 · Décembre 2026</span>
+  <p class="small" style="margin-top:14mm">Agent opérateur web autonome pour le support logiciel<br>
+  Navigation Playwright · Sécurité critique · Guides GPS · browser-use optionnel</p>
+</div>
+
+<h2>Bienvenue — lisez ceci d'abord</h2>
+<p>Bienvenue dans le mode d'emploi d'<strong>OmniPilot Support Agent</strong>. Ce document a été écrit pour que <strong>n'importe qui</strong> puisse utiliser l'outil, même sans être développeur. Chaque notion technique est expliquée en mots simples, chaque commande est donnée exactement comme il faut la taper, et chaque écran est décrit.</p>
+<p>Si vous êtes pressé, lisez seulement le <strong>chapitre 3 (Démarrage en 10 minutes)</strong> et le <strong>chapitre 5 (Utiliser l'interface web)</strong>. Si vous voulez tout comprendre — y compris comment l'outil a été fabriqué, module par module — lisez le manuel entier : il est fait pour ça.</p>
+<div class="callout green"><strong>La promesse d'OmniPilot, en une phrase</strong>
+OmniPilot navigue à votre place dans une application web, remplit les formulaires, clique sur les boutons… mais il <strong>ne fait jamais rien d'irréversible sans votre confirmation explicite</strong>, et il transforme chaque parcours réussi en <strong>guide clair étape par étape</strong> que vous pouvez donner à n'importe quel utilisateur.</div>
+
+<h3>Sommaire</h3>
+<ol class="toc">
+<li><b>À quoi sert OmniPilot ?</b> — le problème, la solution, des exemples concrets</li>
+<li><b>Les idées clés en mots simples</b> — agent, parcours, action critique, guide GPS</li>
+<li><b>Démarrage en 10 minutes</b> — installation pas à pas, sans rien supposer</li>
+<li><b>La configuration (.env) expliquée ligne par ligne</b></li>
+<li><b>Utiliser l'interface web</b> — chaque carte, chaque bouton, avec capture</li>
+<li><b>Utiliser la ligne de commande</b> — toutes les commandes, avec exemples</li>
+<li><b>La démonstration complète</b> — ce qui se passe, étape par étape</li>
+<li><b>La sécurité critique en détail</b> — comment l'outil vous protège</li>
+<li><b>Les guides GPS</b> — lire, exporter et partager un guide</li>
+<li><b>La couche IA browser-use</b> — naviguer en langage naturel (optionnel)</li>
+<li><b>Comment OmniPilot a été fabriqué</b> — architecture et rôle de chaque fichier</li>
+<li><b>Créer vos propres parcours</b> — adapter l'outil à votre logiciel</li>
+<li><b>Dépannage et questions fréquentes</b></li>
+<li><b>Limites honnêtes et bonnes pratiques</b></li>
+<li><b>Glossaire</b> — tous les mots techniques, traduits en français simple</li>
+<li><b>Annexes</b> — aide-mémoire des commandes et checklist de démarrage</li>
+</ol>
+
+<h2>1. À quoi sert OmniPilot ?</h2>
+<h3>Le problème</h3>
+<p>Dans le support logiciel, on répète sans cesse les mêmes gestes : se connecter à l'application d'un client, retrouver un écran perdu dans les menus, remplir un formulaire, vérifier un réglage, puis expliquer à l'utilisateur <em>« cliquez ici, puis là, puis là »</em>. C'est lent, c'est répétitif, et une erreur de clic peut coûter cher : un e-mail envoyé à tout le monde, une commande validée, un dossier supprimé.</p>
+<h3>La solution</h3>
+<p>OmniPilot est un <strong>opérateur web autonome</strong> : un programme qui ouvre un vrai navigateur (Chromium, le moteur de Google Chrome), se connecte avec vos identifiants, et exécute un parcours défini à l'avance — comme un collègue très méthodique qui ne se fatigue jamais. Deux garde-fous le distinguent d'un simple robot :</p>
+<ul>
+<li><strong>La sécurité critique.</strong> Avant chaque clic, OmniPilot inspecte le bouton. S'il détecte une action irréversible (envoyer, payer, supprimer, valider définitivement…), il s'arrête et vous demande confirmation. Sans votre « oui » explicite, rien ne se passe.</li>
+<li><strong>Le guide GPS.</strong> Chaque étape du parcours est enregistrée. À la fin, OmniPilot produit un guide du type <em>Connexion &gt; Catalogue &gt; Panier &gt; Checkout</em>, que vous pouvez envoyer à l'utilisateur pour qu'il retrouve le chemin tout seul la prochaine fois.</li>
+</ul>
+<h3>Exemples concrets d'utilisation</h3>
+<table>
+<tr><th>Situation</th><th>Ce qu'OmniPilot fait</th><th>Ce que vous gagnez</th></tr>
+<tr><td>Un client ne trouve pas un réglage</td><td>Il se connecte, navigue jusqu'au réglage et génère le guide du chemin</td><td>Vous envoyez le guide au lieu d'un long e-mail d'explications</td></tr>
+<tr><td>Vérifier qu'un parcours d'achat fonctionne</td><td>Il remplit le panier et le formulaire, puis s'arrête avant le bouton final</td><td>Un test réel, sans jamais passer de vraie commande</td></tr>
+<tr><td>Extraire une information d'un site</td><td>Commande <code>visit</code> : il ouvre la page et en extrait le contenu</td><td>L'information, plus la trace du chemin parcouru</td></tr>
+<tr><td>Former un nouvel utilisateur</td><td>Chaque parcours devient un guide pas à pas réutilisable</td><td>Une documentation toujours à jour, générée par l'usage réel</td></tr>
+<tr><td>Auditer un processus sensible</td><td>Mode dry-run : il simule tout, sans exécuter les clics critiques</td><td>Vous voyez ce qui se passerait, sans aucun effet réel</td></tr>
+</table>
+
+<h2>2. Les idées clés en mots simples</h2>
+<div class="grid2">
+<div class="card"><h4>🤖 L'agent</h4><p>Le programme qui agit dans le navigateur à votre place. Il voit la page comme un humain (boutons, champs, textes) grâce à Playwright, un outil professionnel d'automatisation de navigateur.</p></div>
+<div class="card"><h4>🧭 Le parcours</h4><p>La suite d'étapes à exécuter : ouvrir une page, remplir un champ, cliquer, lire une information. La démo fournie fait : connexion → catalogue → panier → formulaire → arrêt avant validation.</p></div>
+</div>
+<div class="grid2">
+<div class="card"><h4>⚠️ L'action critique</h4><p>Un clic qu'on ne peut pas annuler facilement : envoyer, payer, supprimer, publier, valider définitivement. OmniPilot les détecte et demande toujours votre accord avant.</p></div>
+<div class="card"><h4>📖 Le guide GPS</h4><p>Le compte rendu clair du parcours, étape par étape, avec le chemin suivi (le « fil d'Ariane »). Il est enregistré dans une base de données locale et exportable en texte (Markdown) ou en données (JSON).</p></div>
+</div>
+<div class="grid2">
+<div class="card"><h4>🔐 Le fichier .env</h4><p>Un petit fichier texte où vivent vos identifiants et réglages. Ils ne sont jamais écrits dans le code, jamais affichés dans l'interface, jamais envoyés nulle part.</p></div>
+<div class="card"><h4>🍪 La session (cookies)</h4><p>Après la connexion, le navigateur garde des « cookies » qui prouvent que vous êtes connecté. OmniPilot les sauvegarde de façon protégée pour ne pas avoir à se reconnecter à chaque fois.</p></div>
+</div>
+<div class="callout blue"><strong>Deux façons de piloter l'outil</strong>
+L'<strong>interface web</strong> (recommandée pour débuter) : des boutons, des cartes, tout se voit. La <strong>ligne de commande</strong> (pour les habitués et l'automatisation) : des commandes à taper dans un terminal. Les deux font exactement la même chose, avec la même sécurité.</div>
+
+<h2>3. Démarrage en 10 minutes</h2>
+<p>Vous avez besoin d'un ordinateur (Windows, macOS ou Linux) et de <strong>Python 3.11 ou plus récent</strong>. Python est le langage dans lequel OmniPilot est écrit ; il est gratuit et s'installe en quelques minutes depuis <code>python.org</code> si vous ne l'avez pas. Pour vérifier, ouvrez un terminal et tapez :</p>
+<pre>python3 --version        <span class="c"># Windows : python --version</span></pre>
+<p>Vous devez voir quelque chose comme <code>Python 3.12.x</code>. Ensuite, suivez ces étapes dans l'ordre, sans en sauter aucune.</p>
+
+<div class="step"><div class="n">1</div><div class="t"><strong>Décompressez le projet.</strong> Dézippez <code>omnipilot-support-agent.zip</code> où vous voulez (par exemple sur le Bureau). Vous obtenez un dossier <code>omnipilot-support-agent</code>. Ouvrez un terminal <em>dans ce dossier</em> : sur Windows, clic droit dans le dossier → « Ouvrir dans le terminal » ; sur macOS, clic droit → « Nouveau terminal au dossier » ; sur Linux, clic droit → « Ouvrir un terminal ici ».</div></div>
+<div class="step"><div class="n">2</div><div class="t"><strong>Créez l'environnement virtuel.</strong> C'est une « boîte » isolée où les bibliothèques d'OmniPilot vivront sans toucher au reste de votre ordinateur :
+<pre>python3 -m venv .venv</pre></div></div>
+<div class="step"><div class="n">3</div><div class="t"><strong>Activez l'environnement.</strong> À refaire à chaque fois que vous rouvrez un terminal pour utiliser OmniPilot :
+<pre>source .venv/bin/activate          <span class="c"># macOS / Linux</span>
+.venv\Scripts\activate             <span class="c"># Windows</span></pre>
+Vous saurez que c'est actif quand <code>(.venv)</code> apparaît au début de la ligne du terminal.</div></div>
+<div class="step"><div class="n">4</div><div class="t"><strong>Installez les bibliothèques.</strong> Une seule commande lit la liste <code>requirements.txt</code> et installe tout (Playwright, FastAPI, etc.) :
+<pre>pip install -r requirements.txt</pre></div></div>
+<div class="step"><div class="n">5</div><div class="t"><strong>Installez le navigateur.</strong> Playwright a besoin de sa copie de Chromium :
+<pre>playwright install chromium</pre>
+C'est le téléchargement le plus gros (quelques centaines de Mo) ; laissez-le finir.</div></div>
+<div class="step"><div class="n">6</div><div class="t"><strong>Créez votre fichier de configuration.</strong> Copiez le modèle, puis ouvrez le résultat avec un éditeur de texte :
+<pre>cp .env.example .env               <span class="c"># Windows : copy .env.example .env</span></pre>
+Pour la démo, les valeurs fournies fonctionnent telles quelles : ce sont les identifiants <strong>publics</strong> du site de démonstration SauceDemo. Le chapitre 4 explique chaque ligne.</div></div>
+<div class="step"><div class="n">7</div><div class="t"><strong>Lancez la démonstration locale.</strong> Elle prouve que tout fonctionne, sans dépendre d'internet :
+<pre>python scripts/demo_local.py</pre>
+Vous verrez le parcours se dérouler étape par étape, puis le bouton final « Finish » être <strong>bloqué</strong> par la sécurité. C'est normal, c'est même le but : la preuve que l'outil ne finalise rien sans vous.</div></div>
+<div class="step"><div class="n">8</div><div class="t"><strong>Ouvrez l'interface web.</strong>
+<pre>python -m omnipilot.cli serve --port 8000</pre>
+Puis, dans votre navigateur habituel, allez à l'adresse <code>http://127.0.0.1:8000</code>. Vous y êtes. Pour arrêter le serveur plus tard : cliquez dans le terminal et appuyez sur <span class="kbd">Ctrl</span> + <span class="kbd">C</span>.</div></div>
+<div class="callout"><strong>Vous bloquez sur une étape ?</strong>
+Ne paniquez pas : le chapitre 13 (Dépannage) couvre les erreurs les plus fréquentes, avec le message exact que vous verrez et la solution. Dans 9 cas sur 10, c'est l'environnement virtuel non activé (étape 3) ou Chromium non installé (étape 5).</div>
+
+<h2>4. La configuration (.env) expliquée ligne par ligne</h2>
+<p>Le fichier <code>.env</code> est le tableau de bord d'OmniPilot. Une ligne = un réglage, sous la forme <code>NOM=valeur</code>. Les lignes commençant par <code>#</code> sont des commentaires, ignorés par le programme. <strong>Ne partagez jamais votre vrai <code>.env</code></strong> : il contient vos mots de passe. Il est d'ailleurs exclu automatiquement de Git et des archives.</p>
+<table>
+<tr><th>Variable</th><th>À quoi elle sert</th><th>Exemple / valeur par défaut</th></tr>
+<tr><td><code>OMNIPILOT_TARGET_URL</code></td><td>L'adresse du site sur lequel l'agent travaille</td><td><code>https://www.saucedemo.com</code></td></tr>
+<tr><td><code>OMNIPILOT_USERNAME</code></td><td>Identifiant de connexion au site cible</td><td><code>standard_user</code> (démo publique)</td></tr>
+<tr><td><code>OMNIPILOT_PASSWORD</code></td><td>Mot de passe de connexion. Jamais affiché, jamais journalisé</td><td><code>secret_sauce</code> (démo publique)</td></tr>
+<tr><td><code>OMNIPILOT_HEADLESS</code></td><td><code>true</code> : navigateur invisible (rapide, pour serveur). <code>false</code> : vous voyez le navigateur travailler en direct — très rassurant au début !</td><td><code>true</code></td></tr>
+<tr><td><code>OMNIPILOT_DRY_RUN</code></td><td>Mode simulation : les clics critiques sont simulés, jamais exécutés pour de vrai</td><td><code>false</code></td></tr>
+<tr><td><code>OMNIPILOT_DATABASE_PATH</code></td><td>Où vit la base SQLite des parcours et guides</td><td><code>data/omnipilot.db</code></td></tr>
+<tr><td><code>OMNIPILOT_SESSION_PATH</code></td><td>Où sont sauvegardés les cookies de session (fichier protégé, permissions 0600)</td><td><code>data/session_state.json</code></td></tr>
+<tr><td><code>OMNIPILOT_SCREENSHOT_DIR</code></td><td>Dossier des captures d'écran prises pendant les parcours</td><td><code>data/screenshots</code></td></tr>
+<tr><td><code>OMNIPILOT_CRITICAL_KEYWORDS</code></td><td>Vos mots-clés critiques supplémentaires, séparés par des virgules. Tout bouton contenant un de ces mots exigera confirmation</td><td><code>archiver,clôturer le dossier</code></td></tr>
+<tr><td><code>OMNIPILOT_CONFIRMATION_TIMEOUT_S</code></td><td>Temps d'attente d'une confirmation dans l'interface web, en secondes. Passé ce délai, c'est un refus automatique</td><td><code>300</code> (5 minutes)</td></tr>
+<tr><td><code>OMNIPILOT_PROXY</code></td><td>Proxy réseau si votre entreprise en impose un (sinon, celui du système est utilisé)</td><td><code>http://proxy.exemple.fr:3128</code></td></tr>
+<tr><td><code>OPENAI_API_KEY</code> / <code>ANTHROPIC_API_KEY</code></td><td>Clé pour la couche IA optionnelle browser-use (chapitre 10). Une seule suffit</td><td>vide par défaut</td></tr>
+</table>
+<div class="callout green"><strong>Conseil pour vos premiers essais</strong>
+Mettez <code>OMNIPILOT_HEADLESS=false</code> : vous verrez le navigateur s'ouvrir et l'agent cliquer en direct. C'est la meilleure façon de comprendre ce qu'il fait — et de vérifier qu'il fait bien ce que vous attendez.</div>
+
+<h2>5. Utiliser l'interface web</h2>
+<p>Lancez le serveur (<code>python -m omnipilot.cli serve --port 8000</code>) et ouvrez <code>http://127.0.0.1:8000</code>. Voici l'écran que vous obtenez, exactement tel qu'il a été capturé pendant les tests :</p>
+<p class="caption">L'interface d'OmniPilot : en-tête avec le logo de Venoth RAJASEKARAN, quatre cartes de travail, pied de page signé.</p>
+<h3>L'en-tête</h3>
+<p>À gauche, le logo et le titre. À droite, un badge vert <strong>« ● ok · v1.0.0 »</strong> : il signifie que le serveur répond et que tout va bien. S'il indique « hors ligne », le serveur n'est pas lancé ou a été arrêté.</p>
+<h3>Carte « 🚀 Lancer un parcours »</h3>
+<ul>
+<li><strong>Parcours</strong> : choisissez ce que l'agent doit faire. « Démo SauceDemo » exécute le parcours complet de démonstration ; « Visiter une URL » ouvre simplement une page et en extrait le contenu.</li>
+<li><strong>URL</strong> : l'adresse à visiter, uniquement pour le parcours « visiter ».</li>
+<li><strong>Mode dry-run</strong> : cochez cette case pour simuler les clics critiques sans jamais les exécuter. Parfait pour un premier essai sur un vrai logiciel.</li>
+<li><strong>Bouton « Lancer l'agent »</strong> : démarre le parcours. Les identifiants sont lus depuis le <code>.env</code> du serveur — on ne vous les demandera jamais dans cette page, c'est voulu : un mot de passe ne doit pas transiter par un formulaire web.</li>
+</ul>
+<h3>Carte « ⚠️ Actions critiques en attente »</h3>
+<p>C'est le cœur de la sécurité. Quand l'agent arrive devant un bouton irréversible, il s'arrête, et la demande apparaît ici : le texte du bouton, le niveau de risque, la raison de la détection et l'adresse de la page. Deux boutons s'offrent à vous : <strong>« Confirmer l'exécution »</strong> (l'agent clique, en connaissance de cause) ou <strong>« Refuser »</strong> (l'agent s'arrête là, le parcours est marqué « bloqué »). Si vous ne répondez pas dans le délai configuré (5 minutes par défaut), c'est un refus automatique.</p>
+<h3>Carte « 🧭 Parcours récents »</h3>
+<p>La liste des derniers parcours avec leur statut : <code>running</code> (en cours), <code>success</code> (terminé), <code>blocked</code> (arrêté par la sécurité, comme la démo), <code>failed</code> (erreur). Cliquez sur un parcours pour voir le détail de chaque étape, en direct pendant qu'il se déroule : la page se met à jour toute seule toutes les 2 secondes.</p>
+<h3>Carte « 📖 Guides GPS générés »</h3>
+<p>Tous les guides produits, du plus récent au plus ancien. Cliquez sur un guide pour le lire en entier dans la zone de détail qui s'ouvre en bas de page. C'est ce texte que vous pouvez copier et envoyer à un utilisateur.</p>
+<div class="callout blue"><strong>Bon à savoir</strong>
+L'interface fonctionne entièrement en local, sur votre machine : aucune donnée ne part sur internet, le style graphique est intégré au projet (pas de dépendance à un service externe), et elle s'affiche correctement même sans connexion.</div>
+
+<h2>6. Utiliser la ligne de commande</h2>
+<p>Toutes les commandes commencent par <code>python -m omnipilot.cli</code>, suivi du nom de l'action. Pensez à activer l'environnement virtuel avant (chapitre 3, étape 3). Pour voir l'aide à tout moment, ajoutez <code>--help</code>.</p>
+<table>
+<tr><th>Commande</th><th>Ce qu'elle fait</th></tr>
+<tr><td><code>demo</code></td><td>Lance le parcours de démonstration sur le site cible du <code>.env</code> (SauceDemo par défaut). Devant le bouton critique final, le terminal vous demandera de taper <span class="kbd">CONFIRMER</span> pour autoriser le clic — tout autre réponse bloque.</td></tr>
+<tr><td><code>demo --deny-critical</code></td><td>Même démo, mais l'action critique est bloquée automatiquement, sans question. Idéal pour tester sans interaction.</td></tr>
+<tr><td><code>visit &lt;URL&gt;</code></td><td>Ouvre l'adresse donnée, extrait le contenu de la page et génère un guide du parcours. Ajoutez <code>--deny-critical</code> pour bloquer automatiquement tout clic critique rencontré.</td></tr>
+<tr><td><code>guides list</code></td><td>Liste tous les guides GPS enregistrés, avec leur numéro et leur titre.</td></tr>
+<tr><td><code>guides show 1</code></td><td>Affiche le guide n°1 en texte lisible (Markdown), prêt à copier-coller.</td></tr>
+<tr><td><code>guides show 1 --json</code></td><td>Affiche le même guide en JSON structuré, pour l'intégrer à un autre programme.</td></tr>
+<tr><td><code>ai-status</code></td><td>Dit si la couche IA browser-use est installée et si une clé LLM est présente, avec la marche à suivre sinon.</td></tr>
+<tr><td><code>ai-task "votre demande"</code></td><td>Confie une tâche en langage naturel à l'agent IA browser-use (chapitre 10). Exemple : <code>ai-task "ouvre le site et trouve la page des tarifs"</code>.</td></tr>
+<tr><td><code>serve --port 8000</code></td><td>Lance l'interface web sur le port choisi. Options : <code>--host</code> (adresse d'écoute, <code>127.0.0.1</code> par défaut = votre machine uniquement) et <code>--port</code>.</td></tr>
+</table>
+<p>Deux scripts de démonstration sont aussi fournis dans le dossier <code>scripts/</code> :</p>
+<pre>python scripts/demo_local.py       <span class="c"># démo sur le site local inclus (sans internet)</span>
+python scripts/demo_saucedemo.py   <span class="c"># démo sur le vrai site saucedemo.com</span></pre>
+
+<h2>7. La démonstration complète, étape par étape</h2>
+<p>La démo est un parcours d'achat sur SauceDemo, un site d'entraînement créé exactement pour ce genre d'exercice. Voici ce que fait l'agent, dans l'ordre, et ce que vous devez observer :</p>
+<ol>
+<li><strong>Ouverture de la page de connexion.</strong> Le navigateur (visible si <code>HEADLESS=false</code>) affiche le formulaire.</li>
+<li><strong>Saisie de l'identifiant</strong> <code>standard_user</code>, lu depuis le <code>.env</code>.</li>
+<li><strong>Saisie du mot de passe.</strong> Dans les journaux et le guide, la valeur est <strong>masquée</strong> : on voit qu'un mot de passe a été saisi, jamais lequel.</li>
+<li><strong>Clic sur « Login ».</strong> Ce clic n'est pas critique (se connecter est réversible), il passe donc sans confirmation.</li>
+<li><strong>Lecture du catalogue.</strong> L'agent extrait le nom du premier produit, par exemple « Sauce Labs Backpack ».</li>
+<li><strong>Ajout au panier</strong> (« Add to cart »), puis <strong>ouverture du panier</strong>.</li>
+<li><strong>Clic sur « Checkout »</strong> et <strong>remplissage du formulaire</strong> : prénom, nom, code postal.</li>
+<li><strong>Clic sur « Continue »</strong>, puis <strong>lecture du total</strong> affiché (32,39 € lors du test de référence).</li>
+<li><strong>Arrêt devant « Finish ».</strong> Ce bouton finalise la commande : action irréversible. L'agent le détecte, le signale avec son niveau de risque, et <strong>attend votre décision</strong>. En mode automatique, il est bloqué et le parcours se termine avec le statut <code>blocked</code>.</li>
+<li><strong>Génération du guide GPS.</strong> Que vous confirmiez ou non, le parcours complet est enregistré et le guide est produit.</li>
+</ol>
+<div class="callout"><strong>Pourquoi la démo existe en deux versions</strong>
+Pendant le développement, le navigateur de l'environnement de test ne pouvait pas établir de connexion HTTPS sortante vers SauceDemo (erreur de tunnel réseau), alors que le site répondait par d'autres moyens. Plutôt que de livrer une démo non prouvée, un <strong>site local jumeau</strong> a été inclus dans le projet (<code>demo_site/</code>), avec exactement les mêmes boutons et champs. La démo y a été exécutée et prouvée de bout en bout ; le script SauceDemo, identique, est prêt à lancer sur un réseau ouvert. Les preuves (guide généré, journal, capture d'écran avant le blocage) sont dans le dossier <code>examples/</code>.</div>
+
+<h2>8. La sécurité critique en détail</h2>
+<p>C'est la pièce maîtresse d'OmniPilot. Voici exactement comment elle fonctionne, sans rien cacher.</p>
+<h3>Avant chaque clic, une inspection</h3>
+<p>Quand un parcours veut cliquer sur un élément, l'agent ne clique pas tout de suite. Il inspecte d'abord l'élément : son texte visible, son étiquette d'accessibilité (<code>aria-label</code>), son type (bouton de soumission ?), l'action du formulaire auquel il appartient, et l'adresse de la page. Ces informations sont comparées à des <strong>règles explicites</strong> en français et en anglais couvrant les familles d'actions irréversibles :</p>
+<ul>
+<li><strong>Envoyer</strong> : envoyer, send, submit, publier, publish…</li>
+<li><strong>Payer / finaliser</strong> : payer, pay, finish, confirmer la commande, valider définitivement…</li>
+<li><strong>Supprimer</strong> : supprimer, delete, effacer, remove…</li>
+<li><strong>Et vos propres mots-clés</strong>, ajoutés via <code>OMNIPILOT_CRITICAL_KEYWORDS</code> dans le <code>.env</code> (par exemple les verbes métier de votre logiciel : « clôturer », « archiver », « résilier »…).</li>
+</ul>
+<h3>Trois réponses possibles</h3>
+<table>
+<tr><th>Situation</th><th>Comportement</th></tr>
+<tr><td>Clic ordinaire (naviguer, ouvrir, ajouter au panier…)</td><td>Exécuté immédiatement, et journalisé dans le parcours.</td></tr>
+<tr><td>Clic critique détecté</td><td><strong>Arrêt et demande de confirmation</strong> : taper <span class="kbd">CONFIRMER</span> dans le terminal, ou valider dans la carte jaune de l'interface web. La demande indique le bouton, le risque et la raison.</td></tr>
+<tr><td>Refus, ou pas de réponse dans le délai</td><td>Le clic n'a <strong>jamais</strong> lieu. Le parcours se termine proprement avec le statut <code>blocked</code>, et le guide explique où il s'est arrêté.</td></tr>
+</table>
+<h3>Le mode dry-run (simulation)</h3>
+<p>Activez-le dans le <code>.env</code> (<code>OMNIPILOT_DRY_RUN=true</code>) ou via la case de l'interface : l'agent fait tout le parcours, mais les clics critiques sont <strong>simulés</strong> au lieu d'être exécutés. Vous obtenez le guide complet et la liste des actions qui <em>auraient</em> eu lieu, sans aucun effet réel. C'est le mode à utiliser pour auditer un nouveau parcours avant de le lancer pour de vrai.</p>
+<h3>Protection des secrets</h3>
+<ul>
+<li>Les identifiants vivent uniquement dans le <code>.env</code>, jamais dans le code.</li>
+<li>Ils n'apparaissent ni dans les journaux, ni dans l'interface, ni dans les guides (le mot de passe y est masqué).</li>
+<li>Le fichier de session (cookies) est écrit avec des permissions restreintes (<code>0600</code> : lisible par vous seul) et exclu des archives et de Git.</li>
+<li>L'interface web n'écoute par défaut que sur votre machine (<code>127.0.0.1</code>) : elle n'est pas exposée sur le réseau.</li>
+</ul>
+<div class="callout red"><strong>Ce que la sécurité ne peut pas faire</strong>
+La détection repose sur des règles lisibles (texte du bouton, type, adresse). Un bouton au libellé trompeur ou inhabituel pourrait passer entre les mailles. C'est pourquoi vos mots-clés métier (<code>OMNIPILOT_CRITICAL_KEYWORDS</code>) et le mode dry-run existent : testez toujours un nouveau parcours en simulation, navigateur visible, avant de le laisser travailler seul. Le chapitre 14 détaille les limites.</div>
+
+<h2>9. Les guides GPS : lire, exporter, partager</h2>
+<p>Chaque parcours — réussi, bloqué ou en échec — est enregistré dans une base de données locale SQLite (<code>data/omnipilot.db</code>) : le parcours, chaque étape horodatée, l'adresse de la page, l'élément utilisé et, quand c'est pertinent, une capture d'écran. À partir de ces étapes, OmniPilot génère un <strong>guide</strong> en deux formats :</p>
+<ul>
+<li><strong>Markdown</strong> : du texte clair et structuré, parfait à copier dans un e-mail, un ticket de support ou une documentation. Exemple de chemin généré : <code>Connexion &gt; Catalogue &gt; Panier &gt; Checkout &gt; Récapitulatif</code>.</li>
+<li><strong>JSON</strong> : les mêmes informations en données structurées, pour alimenter un autre programme (base de connaissances, portail d'aide…).</li>
+</ul>
+<p>Pour consulter vos guides, trois chemins équivalents : la carte « Guides GPS générés » de l'interface web, la commande <code>guides list</code> puis <code>guides show &lt;numéro&gt;</code> en ligne de commande, ou l'API (<code>GET /api/guides</code> et <code>GET /api/guides/{id}</code>) pour les développeurs.</p>
+<div class="callout green"><strong>Le réflexe support à adopter</strong>
+Après chaque intervention réussie, envoyez le guide à l'utilisateur avec un mot simple : « Voici le chemin exact, gardez-le pour la prochaine fois. » En quelques semaines, vous constituez une bibliothèque de guides toujours à jour, sans effort de rédaction — et vos utilisateurs deviennent autonomes sur les demandes répétitives.</div>
+
+<h2>10. La couche IA browser-use (optionnel)</h2>
+<p>En plus des parcours écrits à l'avance, OmniPilot peut recevoir des demandes <strong>en langage naturel</strong>, du type « ouvre le site et trouve la page des tarifs ». C'est le rôle de <strong>browser-use</strong>, une bibliothèque qui combine vision par ordinateur (elle « regarde » la page comme un humain) et analyse du DOM (la structure technique de la page), pilotée par un grand modèle de langage (OpenAI ou Anthropic).</p>
+<h3>Pourquoi est-elle optionnelle et séparée ?</h3>
+<p>browser-use entraîne beaucoup de dépendances et exige une clé API payante ou à quota. La séparer dans <code>requirements-ai.txt</code> garantit que le cœur d'OmniPilot — celui qui porte la sécurité — s'installe vite, fonctionne hors ligne et ne casse jamais à cause d'une dépendance IA. Vous n'installez la couche IA que si vous en avez l'usage.</p>
+<h3>L'activer, en trois gestes</h3>
+<pre>pip install -r requirements-ai.txt
+<span class="c"># puis, dans le fichier .env, renseignez UNE des deux clés :</span>
+<span class="c"># OPENAI_API_KEY=votre-clé   ou   ANTHROPIC_API_KEY=votre-clé</span>
+python -m omnipilot.cli ai-status</pre>
+<p>La commande <code>ai-status</code> vous dit clairement si tout est prêt, et ce qui manque sinon. Ensuite :</p>
+<pre>python -m omnipilot.cli ai-task "ouvre le site et trouve la page des tarifs"</pre>
+<div class="callout"><strong>Règle d'or de la couche IA</strong>
+browser-use pilote son propre navigateur : OmniPilot ne peut pas intercepter chacun de ses clics internes comme il le fait pour ses parcours Playwright. La règle de sécurité est donc imposée dans les instructions données à l'agent IA, et la couche IA est réservée à la <strong>lecture et à la navigation</strong> (trouver une information, explorer un écran). Les actions engageantes — envoyer, payer, supprimer, valider — doivent toujours passer par les parcours Playwright gardés, où chaque clic est inspecté et confirmé.</div>
+
+<h2>11. Comment OmniPilot a été fabriqué</h2>
+<p>Ce chapitre raconte la construction de l'outil, pour les curieux et pour ceux qui voudront le faire évoluer. OmniPilot a été conçu comme un <strong>projet modulaire</strong> : chaque fichier a un seul rôle clair, ce qui rend l'ensemble facile à comprendre, à tester et à étendre.</p>
+<h3>Les choix de départ</h3>
+<ul>
+<li><strong>Python</strong> comme langage : lisible, universel, et l'écosystème d'automatisation web y est excellent.</li>
+<li><strong>Playwright</strong> pour le navigateur : c'est l'outil de référence pour piloter Chromium de façon fiable (attentes intelligentes, sélecteurs robustes, captures, sessions persistantes).</li>
+<li><strong>FastAPI</strong> pour l'interface web et l'API : rapide, moderne, avec validation automatique des données grâce à Pydantic.</li>
+<li><strong>SQLite</strong> pour la mémoire : une vraie base de données, mais dans un simple fichier local — rien à installer ni à administrer.</li>
+<li><strong>browser-use en adaptateur séparé</strong> : la puissance de l'IA sans fragiliser le cœur (voir chapitre 10).</li>
+<li><strong>Style graphique embarqué localement</strong> : l'interface n'a besoin d'aucun service externe pour s'afficher correctement, même hors ligne.</li>
+</ul>
+<h3>Le rôle de chaque fichier</h3>
+<table>
+<tr><th>Fichier</th><th>Rôle, en une phrase</th></tr>
+<tr><td><code>omnipilot/config.py</code></td><td>Lit le <code>.env</code>, centralise tous les réglages et masque les secrets partout où ils pourraient apparaître.</td></tr>
+<tr><td><code>omnipilot/safety.py</code></td><td>Le gardien : détecte les actions critiques et gère les confirmations (terminal, interface web, refus automatique, simulation).</td></tr>
+<tr><td><code>omnipilot/browser_engine.py</code></td><td>Le pilote : ouvre Chromium, restaure la session, clique (toujours sous le contrôle du gardien), remplit, extrait, photographie.</td></tr>
+<tr><td><code>omnipilot/agent.py</code></td><td>Le chef d'orchestre des parcours : enchaîne les étapes, les enregistre une à une et déclenche la génération du guide.</td></tr>
+<tr><td><code>omnipilot/database.py</code></td><td>La mémoire : base SQLite des parcours, des étapes et des guides, créée automatiquement si elle n'existe pas.</td></tr>
+<tr><td><code>omnipilot/guide.py</code></td><td>Le rédacteur : transforme les étapes enregistrées en guide Markdown et JSON, avec le chemin « fil d'Ariane ».</td></tr>
+<tr><td><code>omnipilot/ai_adapter.py</code></td><td>Le traducteur IA : branche browser-use quand il est installé et qu'une clé est présente, avec des messages clairs sinon.</td></tr>
+<tr><td><code>omnipilot/api.py</code></td><td>La vitrine : sert l'interface web et l'API REST (lancer un parcours, suivre les étapes, confirmer, lire les guides, état de santé).</td></tr>
+<tr><td><code>omnipilot/cli.py</code></td><td>Le tableau de bord texte : toutes les commandes du chapitre 6.</td></tr>
+<tr><td><code>omnipilot/static/</code></td><td>L'interface web elle-même (page, style, logos de Venoth RAJASEKARAN, icône).</td></tr>
+<tr><td><code>demo_site/</code></td><td>Le site de démonstration local, jumeau de SauceDemo, pour prouver le parcours sans internet.</td></tr>
+<tr><td><code>scripts/</code></td><td>Les deux démonstrations prêtes à lancer : locale et SauceDemo.</td></tr>
+<tr><td><code>tests/</code></td><td>24 tests automatiques qui vérifient le comportement, dont le blocage des actions critiques sans confirmation.</td></tr>
+<tr><td><code>examples/</code></td><td>Les preuves de la démo : guide généré, journal complet, capture avant blocage, capture de l'interface.</td></tr>
+</table>
+<h3>Comment il a été vérifié</h3>
+<p>Un outil qui clique à votre place doit être prouvé, pas seulement promis. La vérification a donc été faite en trois couches :</p>
+<ol>
+<li><strong>24 tests automatiques</strong> (pytest) : détection critique en français et en anglais, blocage sans confirmation, autorisation avec confirmation, mode simulation, confirmation terminale et web (expiration = refus), base de données, génération de guide, API (santé, guides, erreurs de validation), configuration, absence propre de la couche IA. Résultat : <strong>24 réussis</strong>.</li>
+<li><strong>Serveur réel testé</strong> : l'interface et l'API ont été lancées pour de vrai et interrogées (état de santé, liste des guides, page et logo servis correctement), puis photographiées — c'est la capture du chapitre 5.</li>
+<li><strong>Démo de bout en bout</strong> : le parcours complet en 14 étapes a été exécuté sur le site local jumeau, jusqu'au blocage du bouton « Finish », avec guide enregistré en base. L'archive zip livrée a ensuite été ré-extraite et retestée pour garantir qu'elle contient un projet qui fonctionne, sans secrets ni fichiers de session.</li>
+</ol>
+<p>Vous pouvez relancer ces vérifications chez vous à tout moment :</p>
+<pre>python -m pytest -q</pre>
+
+<h2>12. Créer vos propres parcours</h2>
+<p>Les parcours fournis ciblent SauceDemo et son jumeau local. Pour votre propre logiciel, vous écrivez un nouveau parcours dans <code>omnipilot/agent.py</code> en réutilisant le moteur <code>BrowserEngine</code>. La bonne nouvelle : <strong>chaque clic reste automatiquement gardé</strong> par la sécurité critique, sans que vous ayez à y penser.</p>
+<p>Le principe, en pseudo-code lisible :</p>
+<pre><span class="c"># 1. Ouvrir la page de connexion du site cible (.env)</span>
+<span class="c"># 2. Remplir identifiant et mot de passe (masqué dans les journaux)</span>
+<span class="c"># 3. Cliquer « Se connecter »        → clic ordinaire, exécuté</span>
+<span class="c"># 4. Naviguer : menu, sous-menu, écran cible</span>
+<span class="c"># 5. Extraire l'information cherchée, ou remplir le formulaire</span>
+<span class="c"># 6. Cliquer le bouton final          → si critique, confirmation demandée</span>
+<span class="c"># 7. Le guide GPS est généré automatiquement à la fin</span></pre>
+<p>Trois conseils pour un parcours fiable :</p>
+<ul>
+<li><strong>Préférez les sélecteurs stables</strong> : le texte visible du bouton ou son étiquette d'accessibilité vieillissent mieux que les classes CSS, qui changent à chaque refonte du site.</li>
+<li><strong>Ajoutez vos verbes métier</strong> aux mots-clés critiques du <code>.env</code> avant le premier essai réel.</li>
+<li><strong>Testez en trois temps</strong> : navigateur visible (<code>HEADLESS=false</code>), puis mode dry-run, puis seulement en fonctionnement normal.</li>
+</ul>
+
+<h2>13. Dépannage et questions fréquentes</h2>
+<table>
+<tr><th>Symptôme</th><th>Cause probable et solution</th></tr>
+<tr><td><code>python: command not found</code> ou <code>python3</code> introuvable</td><td>Python n'est pas installé, ou pas dans le chemin du système. Installez Python 3.11+ depuis <code>python.org</code> (sur Windows, cochez « Add Python to PATH » pendant l'installation), puis rouvrez le terminal.</td></tr>
+<tr><td><code>ModuleNotFoundError: No module named 'playwright'</code> (ou fastapi…)</td><td>L'environnement virtuel n'est pas activé, ou les bibliothèques ne sont pas installées. Refaites : activation (chapitre 3, étape 3) puis <code>pip install -r requirements.txt</code>. Vérifiez que <code>(.venv)</code> apparaît dans le terminal.</td></tr>
+<tr><td>Erreur mentionnant l'exécutable Chromium introuvable</td><td>Le navigateur n'a pas été téléchargé : lancez <code>playwright install chromium</code> avec l'environnement activé.</td></tr>
+<tr><td>La page <code>http://127.0.0.1:8000</code> ne s'ouvre pas</td><td>Le serveur n'est pas lancé, ou le port est déjà pris. Lancez <code>python -m omnipilot.cli serve --port 8000</code> et laissez le terminal ouvert ; si le port est occupé, choisissez-en un autre, par exemple <code>--port 8123</code>, et adaptez l'adresse.</td></tr>
+<tr><td>Le badge de l'interface indique « hors ligne »</td><td>Même cause : le serveur a été arrêté (terminal fermé ou <span class="kbd">Ctrl</span>+<span class="kbd">C</span>). Relancez-le.</td></tr>
+<tr><td>La connexion au site cible échoue</td><td>Vérifiez dans le <code>.env</code> : adresse du site, identifiant, mot de passe (attention aux espaces en trop). Testez d'abord ces identifiants à la main dans votre navigateur. Si votre réseau passe par un proxy d'entreprise, renseignez <code>OMNIPILOT_PROXY</code>.</td></tr>
+<tr><td>L'agent s'arrête et le parcours est « blocked »</td><td>Ce n'est pas une panne : la sécurité a bloqué une action critique sans confirmation. Regardez la carte jaune de l'interface ou le message du terminal, puis confirmez si l'action est voulue — ou laissez bloqué, c'est le comportement sûr par défaut.</td></tr>
+<tr><td>Un bouton dangereux n'a pas demandé confirmation</td><td>Son libellé ne correspond à aucune règle connue. Ajoutez le mot concerné à <code>OMNIPILOT_CRITICAL_KEYWORDS</code> dans le <code>.env</code>, relancez en dry-run pour vérifier, et signalez-le : c'est exactement le genre de retour qui améliore l'outil.</td></tr>
+<tr><td><code>ai-status</code> dit que l'IA n'est pas prête</td><td>Il manque soit le paquet (<code>pip install -r requirements-ai.txt</code>), soit la clé (<code>OPENAI_API_KEY</code> ou <code>ANTHROPIC_API_KEY</code> dans le <code>.env</code>). Le message vous dit lequel. Le reste d'OmniPilot fonctionne sans.</td></tr>
+<tr><td>Le site cible a changé et le parcours échoue</td><td>Les boutons ou champs ont été renommés. Mettez à jour les sélecteurs du parcours dans <code>agent.py</code>, en préférant le texte visible des boutons, puis retestez en navigateur visible et en dry-run.</td></tr>
+</table>
+<h3>Questions fréquentes</h3>
+<p><strong>Mes mots de passe partent-ils sur internet ?</strong> Non. Ils vivent dans votre <code>.env</code>, sur votre machine, et ne sont utilisés que pour remplir le formulaire du site cible. L'interface web ne les reçoit jamais.</p>
+<p><strong>Puis-je utiliser OmniPilot sur le logiciel de mon entreprise ?</strong> Oui, à condition d'y être autorisé : utilisez vos propres identifiants, respectez les conditions d'utilisation du service, et commencez en mode dry-run, navigateur visible.</p>
+<p><strong>Que se passe-t-il si je ferme tout pendant une confirmation ?</strong> Le délai expire et l'action est refusée. Rien d'irréversible ne peut se produire « tout seul ».</p>
+<p><strong>Les guides sont-ils conservés ?</strong> Oui, dans la base locale <code>data/omnipilot.db</code>, jusqu'à ce que vous la supprimiez. Pensez à la sauvegarder si vos guides comptent pour votre documentation.</p>
+<p><strong>Puis-je partager l'outil ?</strong> L'archive zip est faite pour ça : elle ne contient ni secrets, ni session, ni base de données. Chaque personne crée son propre <code>.env</code> à l'installation.</p>
+
+<h2>14. Limites honnêtes et bonnes pratiques</h2>
+<p>Un mode d'emploi digne de confiance dit aussi ce que l'outil ne fait pas. Voici les limites connues, et comment vivre avec :</p>
+<ul>
+<li><strong>Détection critique heuristique.</strong> Les règles sont explicites et testées, mais un libellé trompeur peut échapper. Parade : vos mots-clés métier + dry-run systématique sur tout nouveau parcours.</li>
+<li><strong>Couche IA moins gardée.</strong> browser-use pilote son propre navigateur ; la sécurité y est imposée par les instructions, pas par interception de chaque clic. Parade : réserver l'IA à la lecture/navigation, actions engageantes via les parcours Playwright.</li>
+<li><strong>Parcours fournis ciblés.</strong> La démo vise SauceDemo et son jumeau local. Pour un autre logiciel, il faut écrire le parcours (chapitre 12) — c'est prévu, mais ce n'est pas magique.</li>
+<li><strong>Sites qui changent.</strong> Si le site cible refait son interface, les sélecteurs peuvent casser. Parade : sélecteurs basés sur le texte visible, et retest après chaque mise à jour du site.</li>
+<li><strong>Suivi par polling.</strong> L'interface se rafraîchit toutes les 2 secondes plutôt qu'en temps réel instantané : simple et robuste, avec au pire 2 secondes de retard d'affichage.</li>
+</ul>
+<h3>Les 6 bonnes pratiques</h3>
+<ol>
+<li>Ne partagez jamais votre <code>.env</code> ni le dossier <code>data/</code> (session et base).</li>
+<li>Commencez tout nouveau parcours en navigateur visible, puis en dry-run.</li>
+<li>Ajoutez les verbes métier de votre logiciel aux mots-clés critiques.</li>
+<li>Lisez la demande de confirmation avant de confirmer : bouton, risque, raison, adresse.</li>
+<li>Sauvegardez la base des guides si elle sert de documentation d'équipe.</li>
+<li>Gardez Python et les bibliothèques à jour (<code>pip install -U -r requirements.txt</code> de temps en temps, puis <code>python -m pytest -q</code> pour vérifier).</li>
+</ol>
+
+<h2>15. Glossaire — les mots techniques en français simple</h2>
+<table>
+<tr><th>Mot</th><th>Ce que ça veut dire</th></tr>
+<tr><td>Agent</td><td>Programme qui agit de façon autonome dans un cadre défini, ici : naviguer et cliquer dans un navigateur.</td></tr>
+<tr><td>API / API REST</td><td>Une « prise » normalisée pour qu'un programme en pilote un autre. Ici, elle permet de lancer des parcours et lire les guides sans passer par l'écran.</td></tr>
+<tr><td>Chromium</td><td>Le navigateur libre qui sert de moteur à Google Chrome. OmniPilot en pilote une copie dédiée.</td></tr>
+<tr><td>CLI</td><td>Interface en ligne de commande : on pilote le programme en tapant des commandes dans un terminal.</td></tr>
+<tr><td>Cookies / session</td><td>Petites preuves de connexion gardées par le navigateur. Les sauvegarder évite de se reconnecter à chaque parcours.</td></tr>
+<tr><td>DOM</td><td>La structure technique d'une page web : tous ses boutons, champs et textes, tels que le navigateur les voit.</td></tr>
+<tr><td>Dry-run</td><td>Mode simulation : tout est fait « pour de faux » sur les actions critiques, pour voir ce qui se passerait sans effet réel.</td></tr>
+<tr><td>Environnement virtuel (.venv)</td><td>Boîte isolée contenant les bibliothèques du projet, sans toucher au reste de l'ordinateur.</td></tr>
+<tr><td>FastAPI</td><td>La bibliothèque Python qui fait tourner l'interface web et l'API d'OmniPilot.</td></tr>
+<tr><td>JSON</td><td>Format de données structurées, lisible par les programmes. Un des deux formats d'export des guides.</td></tr>
+<tr><td>LLM</td><td>Grand modèle de langage : l'IA qui comprend les demandes en langage naturel (couche browser-use).</td></tr>
+<tr><td>Markdown</td><td>Texte simple avec une mise en forme légère (titres, listes). L'autre format d'export des guides, idéal à copier-coller.</td></tr>
+<tr><td>Playwright</td><td>L'outil professionnel qui pilote le navigateur : ouvrir, cliquer, remplir, lire, photographier.</td></tr>
+<tr><td>Proxy</td><td>Serveur intermédiaire imposé par certains réseaux d'entreprise pour accéder à internet.</td></tr>
+<tr><td>SQLite</td><td>Base de données complète dans un simple fichier local. C'est la mémoire des parcours et des guides.</td></tr>
+<tr><td>Terminal</td><td>La fenêtre où l'on tape des commandes texte. Sur Windows : « Terminal » ou PowerShell ; sur macOS/Linux : « Terminal ».</td></tr>
+</table>
+
+<h2>16. Annexes</h2>
+<h3>Aide-mémoire des commandes</h3>
+<pre><span class="c"># Installation (une seule fois)</span>
+python3 -m venv .venv
+source .venv/bin/activate            <span class="c"># Windows : .venv\Scripts\activate</span>
+pip install -r requirements.txt
+playwright install chromium
+cp .env.example .env                 <span class="c"># Windows : copy .env.example .env</span>
+
+<span class="c"># Au quotidien (activer .venv d'abord, à chaque nouveau terminal)</span>
+python scripts/demo_local.py                       <span class="c"># démo sans internet</span>
+python scripts/demo_saucedemo.py                   <span class="c"># démo sur saucedemo.com</span>
+python -m omnipilot.cli demo                       <span class="c"># démo, confirmation au terminal</span>
+python -m omnipilot.cli demo --deny-critical       <span class="c"># démo, critique bloqué d'office</span>
+python -m omnipilot.cli visit https://example.com  <span class="c"># visiter et extraire</span>
+python -m omnipilot.cli guides list                <span class="c"># lister les guides</span>
+python -m omnipilot.cli guides show 1              <span class="c"># lire le guide n°1</span>
+python -m omnipilot.cli guides show 1 --json       <span class="c"># guide n°1 en JSON</span>
+python -m omnipilot.cli ai-status                  <span class="c"># état de la couche IA</span>
+python -m omnipilot.cli ai-task "votre demande"    <span class="c"># tâche en langage naturel</span>
+python -m omnipilot.cli serve --port 8000          <span class="c"># interface web</span>
+python -m pytest -q                                <span class="c"># relancer les 24 tests</span></pre>
+<h3>Checklist de démarrage</h3>
+<ul class="check">
+<li>☐ Python 3.11+ installé et vérifié (<code>python3 --version</code>)</li>
+<li>☐ Projet dézippé, terminal ouvert dans le dossier</li>
+<li>☐ Environnement virtuel créé et activé (<code>(.venv)</code> visible)</li>
+<li>☐ Bibliothèques installées (<code>pip install -r requirements.txt</code>)</li>
+<li>☐ Chromium installé (<code>playwright install chromium</code>)</li>
+<li>☐ Fichier <code>.env</code> créé et adapté (jamais partagé)</li>
+<li>☐ Démo locale réussie, bouton « Finish » bloqué comme prévu</li>
+<li>☐ Interface web ouverte sur <code>http://127.0.0.1:8000</code>, badge vert</li>
+<li>☐ Premier guide GPS lu dans l'interface ou en ligne de commande</li>
+<li>☐ Mots-clés critiques métier ajoutés au <code>.env</code> si besoin</li>
+</ul>
+<div class="callout green"><strong>Le mot de la fin</strong>
+OmniPilot est né d'une idée simple : un opérateur web ne devrait jamais avoir à choisir entre aller vite et rester en sécurité. Il navigue, il remplit, il clique — et quand le geste devient irréversible, il s'arrête et vous regarde : « celui-ci, c'est à vous de décider. » Puis il vous laisse la carte du chemin parcouru, pour que la prochaine fois, tout le monde sache y aller. Bon pilotage !
+<br><br><strong>Venoth RAJASEKARAN</strong> — OmniPilot Support Agent © 2026. Tous droits réservés (voir le fichier LICENSE du projet).</div>
+</body></html>
