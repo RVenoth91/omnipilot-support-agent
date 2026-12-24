@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>OmniPilot Demo Shop — Catalogue</title>
+<style>body{font-family:system-ui;max-width:720px;margin:40px auto;padding:0 20px}button{padding:10px 16px;border-radius:8px;cursor:pointer}.shopping_cart_link{float:right;font-size:22px;text-decoration:none}</style></head>
+<body>
+<a class="shopping_cart_link" href="cart.html" aria-label="Panier">🛒</a>
+<h1>Catalogue</h1>
+<div class="inventory_item">
+  <div class="inventory_item_name">Sauce Labs Backpack</div>
+  <p>29,99 € — sac à dos de démonstration.</p>
+  <button id="add-to-cart-sauce-labs-backpack">Add to cart</button>
+</div>
+<script>
+document.getElementById('add-to-cart-sauce-labs-backpack').addEventListener('click', (e) => {
+  localStorage.setItem('cart', 'Sauce Labs Backpack');
+  e.target.textContent = 'Remove';
+});
+</script>
+</body></html>
