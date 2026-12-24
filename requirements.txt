@@ -1,0 +1,9 @@
+# Cœur OmniPilot — versions bornées, testées avec Python 3.12
+playwright>=1.44,<2
+fastapi>=0.111,<1
+uvicorn[standard]>=0.30,<1
+pydantic>=2.7,<3
+python-dotenv>=1,<2
+httpx>=0.27,<1
+# Tests
+pytest>=8,<9
