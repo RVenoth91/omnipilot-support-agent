@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnipilot-support-agent"
+version = "1.0.0"
+description = "Agent opérateur web autonome pour le support logiciel : Playwright gardé, sécurité critique, guides GPS, UI FastAPI."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Venoth RAJASEKARAN" }]
+dependencies = [
+    "playwright>=1.44,<2",
+    "fastapi>=0.111,<1",
+    "uvicorn[standard]>=0.30,<1",
+    "pydantic>=2.7,<3",
+    "python-dotenv>=1,<2",
+    "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+ai = ["browser-use>=0.1,<1"]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+omnipilot = "omnipilot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["omnipilot*"]
+
+[tool.setuptools.package-data]
+omnipilot = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
