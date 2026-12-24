@@ -11,6 +11,13 @@ clique, extrait de l'information… et surtout : **il n'exécute jamais une acti
 irréversible sans confirmation explicite**, et **il transforme chaque parcours
 réussi en guide GPS étape par étape** pour l'utilisateur final.
 
+## Documentation — choisissez votre niveau
+
+- 🌱 **[Guide débutant (PDF, 12 pages)](docs/OmniPilot-Guide-Debutant.pdf)** — vous ne connaissez rien à l'informatique ? Commencez ici : téléchargement, installation de Python et démarrage en double-clic, pas à pas, sans aucune commande à taper.
+- 📘 **[Manuel complet (PDF, 20 pages)](docs/OmniPilot-Mode-d-emploi.pdf)** — vous êtes à l'aise avec un ordinateur ? Configuration détaillée, ligne de commande, sécurité, architecture et création de vos propres parcours.
+
+![Interface web d'OmniPilot Support Agent](examples/interface-omnipilot.png)
+
 ## Fonctionnalités
 
 1. **Connexion sécurisée** — identifiants lus depuis `.env` (jamais en dur,
