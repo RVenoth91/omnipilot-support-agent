@@ -1,0 +1,17 @@
+== CLI guides list ==
+#1  (parcours 1)  Démo locale OmniPilot : connexion, panier et checkout (commande non finalisée)  — 2026-12-20T23:30:11.278203+00:00
+
+== CLI ai-status ==
+{
+  "browser_use_installed": false,
+  "llm_key_present": false,
+  "ready": false,
+  "hint": "Installez requirements-ai.txt et définissez OPENAI_API_KEY ou ANTHROPIC_API_KEY dans .env pour activer la navigation IA. Le cœur Playwright reste pleinement fonctionnel sans cela."
+}
+
+== SQLite direct ==
+runs 1
+steps 14
+guides 1
+{'id': 1, 'workflow': 'local_demo', 'status': 'blocked'}
+cookie session présent: True
