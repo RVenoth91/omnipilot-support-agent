@@ -4,6 +4,12 @@
 
 # OmniPilot Support Agent
 
+<p align="center">
+  <a href="docs/OmniPilot-Guide-Debutant.pdf"><img src="https://img.shields.io/badge/%F0%9F%8C%B1_Guide_d%C3%A9butant_PDF-2EA44F?style=for-the-badge" alt="Guide débutant PDF" /></a>
+  <a href="docs/OmniPilot-Mode-d-emploi.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%98_Manuel_complet_PDF-0B2A5B?style=for-the-badge" alt="Manuel complet PDF" /></a>
+  <a href="https://github.com/RVenoth91/omnipilot-support-agent/actions/workflows/tests.yml"><img src="https://github.com/RVenoth91/omnipilot-support-agent/actions/workflows/tests.yml/badge.svg" alt="Tests automatiques" /></a>
+</p>
+
 **Agent opérateur web autonome pour le support logiciel** — par **Venoth RAJASEKARAN**.
 
 OmniPilot se connecte à une application web, navigue, remplit des formulaires,
