@@ -1,0 +1,17 @@
+# Secrets et sessions — jamais versionnés
+.env
+data/*.db
+data/session_state.json
+data/screenshots/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Divers
+.DS_Store
+*.zip
