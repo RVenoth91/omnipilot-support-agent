@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniPilot Support Agent — Venoth RAJASEKARAN</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<!-- CSS local autonome (aucune dépendance CDN : l'interface reste impeccable hors ligne) -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:1rem; box-shadow:0 4px 16px rgba(15,23,42,.07); }
+  pre.guide { white-space:pre-wrap; word-break:break-word; font-family: ui-monospace, "SF Mono", Consolas, monospace; line-height:1.55; }
+  header { background: linear-gradient(120deg, #020617 0%, #0f172a 55%, #1e293b 100%); border-bottom: 3px solid #f59e0b; }
+  header img { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 1rem; padding: .35rem; }
+  button { cursor: pointer; font: inherit; }
+  button:hover { filter: brightness(1.08); }
+  select, input[type="url"] { font: inherit; background:#fff; }
+  select:focus, input[type="url"]:focus { outline: 2px solid #f59e0b; outline-offset: 1px; }
+  /* Utilitaires (sous-ensemble Tailwind utilisé par cette page, embarqué localement) */
+  .bg-slate-100{background:#f1f5f9}.bg-slate-900{background:#0f172a}.bg-slate-700{background:#334155}
+  .bg-slate-50{background:#f8fafc}.bg-green-600{background:#16a34a}.bg-red-600{background:#dc2626}
+  .bg-white{background:#fff}.bg-amber-50{background:#fffbeb}
+  .bg-blue-100{background:#dbeafe}.bg-green-100{background:#dcfce7}.bg-amber-100{background:#fef3c7}.bg-red-100{background:#fee2e2}
+  .text-slate-900{color:#0f172a}.text-slate-800{color:#1e293b}.text-slate-600{color:#475569}
+  .text-slate-500{color:#64748b}.text-slate-400{color:#94a3b8}.text-slate-300{color:#cbd5e1}
+  .text-white{color:#fff}.text-blue-800{color:#1e40af}.text-green-800{color:#166534}
+  .text-amber-900{color:#78350f}.text-amber-800{color:#92400e}.text-amber-700{color:#b45309}.text-red-800{color:#991b1b}
+  .min-h-screen{min-height:100vh}.max-w-6xl{max-width:72rem}.mx-auto{margin-left:auto;margin-right:auto}
+  .ml-auto{margin-left:auto}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}
+  .py-8{padding-top:2rem;padding-bottom:2rem}.p-6{padding:1.5rem}.p-4{padding:1rem}
+  .px-3{padding-left:.75rem;padding-right:.75rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}
+  .px-5{padding-left:1.25rem;padding-right:1.25rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}
+  .px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}
+  .py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}
+  .py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.pb-10{padding-bottom:2.5rem}
+  .mb-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-3{margin-top:.75rem}
+  .flex{display:flex}.grid{display:grid}.block{display:block}.hidden{display:none}
+  .items-center{align-items:center}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-3{gap:.75rem}.gap-2{gap:.5rem}
+  .space-y-3>*+*{margin-top:.75rem}.space-y-2>*+*{margin-top:.5rem}
+  .h-14{height:3.5rem}.w-14{width:3.5rem}.h-8{height:2rem}.w-8{width:2rem}.w-full{width:100%}
+  .object-contain{object-fit:contain}.text-left{text-align:left}.break-all{word-break:break-all}
+  .text-2xl{font-size:1.5rem}.text-lg{font-size:1.125rem}.text-sm{font-size:.875rem}.text-xs{font-size:.75rem}
+  .font-bold{font-weight:700}.font-semibold{font-weight:600}.font-medium{font-weight:500}
+  .font-mono{font-family:ui-monospace,Consolas,monospace}.tracking-tight{letter-spacing:-.02em}
+  .border{border:1px solid #cbd5e1}.border-2{border-width:2px}.border-amber-300{border-color:#fcd34d}
+  .\!border-amber-300{border-color:#fcd34d !important}
+  .rounded{border-radius:.25rem}.rounded-lg{border-radius:.5rem}.rounded-full{border-radius:9999px}
+  .transition{transition:all .15s ease}.hover\:bg-slate-700:hover{background:#334155}.hover\:bg-slate-50:hover{background:#f8fafc}
+  @media (min-width:768px){ .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))} .md\:col-span-2{grid-column:span 2/span 2} }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+<header class="bg-slate-900 text-white">
+  <div class="max-w-6xl mx-auto px-6 py-5 flex items-center gap-4">
+    <img src="/static/logo-white.svg" alt="Logo de Venoth RAJASEKARAN" class="h-14 w-14 object-contain">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight">OmniPilot Support Agent</h1>
+      <p class="text-slate-300 text-sm">Agent opérateur web autonome pour le support logiciel — par <strong>Venoth RAJASEKARAN</strong></p>
+    </div>
+    <span id="health" class="ml-auto text-xs px-3 py-1 rounded-full bg-slate-700">état…</span>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-8 grid gap-6 md:grid-cols-2">
+
+  <section class="card p-6">
+    <h2 class="text-lg font-semibold mb-1">🚀 Lancer un parcours</h2>
+    <p class="text-sm text-slate-500 mb-4">Les identifiants sont lus depuis le fichier <code>.env</code> du serveur — jamais saisis ici.</p>
+    <label class="block text-sm font-medium mb-1" for="workflow">Parcours</label>
+    <select id="workflow" class="w-full border rounded-lg px-3 py-2 mb-3">
+      <option value="saucedemo_demo">Démo SauceDemo (login → panier → checkout gardé)</option>
+      <option value="visit">Visiter une URL et extraire le contenu</option>
+    </select>
+    <label class="block text-sm font-medium mb-1" for="url">URL (parcours « visiter »)</label>
+    <input id="url" type="url" placeholder="https://example.com" class="w-full border rounded-lg px-3 py-2 mb-3">
+    <label class="flex items-center gap-2 text-sm mb-4">
+      <input id="dry" type="checkbox" class="rounded"> Mode dry-run (aucun clic critique réel)
+    </label>
+    <button id="launch" class="bg-slate-900 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-slate-700 transition">Lancer l'agent</button>
+    <p id="launch-msg" class="text-sm mt-3 text-slate-600"></p>
+  </section>
+
+  <section class="card p-6 border-2 !border-amber-300">
+    <h2 class="text-lg font-semibold mb-1">⚠️ Actions critiques en attente</h2>
+    <p class="text-sm text-slate-500 mb-4">Aucune action irréversible n'est exécutée sans votre confirmation explicite ici.</p>
+    <div id="pending" class="space-y-3 text-sm text-slate-500">Aucune action en attente.</div>
+  </section>
+
+  <section class="card p-6">
+    <h2 class="text-lg font-semibold mb-3">🧭 Parcours récents</h2>
+    <div id="runs" class="space-y-2 text-sm">Chargement…</div>
+  </section>
+
+  <section class="card p-6">
+    <h2 class="text-lg font-semibold mb-3">📖 Guides GPS générés</h2>
+    <div id="guides" class="space-y-2 text-sm">Chargement…</div>
+  </section>
+
+  <section class="card p-6 md:col-span-2 hidden" id="detail-card">
+    <h2 class="text-lg font-semibold mb-3" id="detail-title">Détail</h2>
+    <pre class="guide bg-slate-50 border rounded-lg p-4 text-sm" id="detail-body"></pre>
+  </section>
+</main>
+
+<footer class="max-w-6xl mx-auto px-6 pb-10 flex items-center gap-3 text-sm text-slate-500">
+  <img src="/static/logo-black.svg" alt="" class="h-8 w-8 object-contain">
+  <span>OmniPilot Support Agent — © Venoth RAJASEKARAN. Sécurité critique, guides GPS, navigation Playwright + browser-use optionnel.</span>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  if (!res.ok) throw new Error((await res.text()) || res.status);
+  return res.json();
+}
+
+$("launch").addEventListener("click", async () => {
+  const body = { workflow: $("workflow").value, url: $("url").value || null, dry_run: $("dry").checked };
+  try {
+    await api("/api/runs", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body) });
+    $("launch-msg").textContent = "Parcours lancé — suivez les étapes ci-dessous (actualisation automatique).";
+  } catch (e) { $("launch-msg").textContent = "Erreur : " + e.message; }
+  refresh();
+});
+
+async function decide(id, approved) {
+  await api("/api/confirmations/" + id, { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ approved }) });
+  refresh();
+}
+
+async function showRun(id) {
+  const run = await api("/api/runs/" + id);
+  $("detail-card").classList.remove("hidden");
+  $("detail-title").textContent = "Parcours #" + run.id + " — " + run.workflow + " (" + run.status + ")";
+  $("detail-body").textContent = run.steps.map((s, i) =>
+    (i + 1) + ". [" + s.action + "] " + s.label + (s.breadcrumb ? "\n   Chemin : " + s.breadcrumb : "") + (s.detail ? "\n   " + s.detail : "")
+  ).join("\n") || "Aucune étape pour le moment…";
+  $("detail-card").scrollIntoView({ behavior: "smooth" });
+}
+
+async function showGuide(id) {
+  const guide = await api("/api/guides/" + id);
+  $("detail-card").classList.remove("hidden");
+  $("detail-title").textContent = "Guide GPS #" + guide.id + " — " + guide.title;
+  $("detail-body").textContent = guide.markdown;
+  $("detail-card").scrollIntoView({ behavior: "smooth" });
+}
+
+const statusBadge = (s) => ({
+  running: "bg-blue-100 text-blue-800", success: "bg-green-100 text-green-800",
+  blocked: "bg-amber-100 text-amber-800", failed: "bg-red-100 text-red-800",
+}[s] || "bg-slate-100");
+
+async function refresh() {
+  try {
+    const h = await api("/api/health");
+    $("health").textContent = "● " + h.status + " · v" + h.version;
+    $("health").className = "ml-auto text-xs px-3 py-1 rounded-full bg-green-600";
+  } catch { $("health").textContent = "● hors ligne"; }
+
+  const pending = await api("/api/confirmations/pending").catch(() => []);
+  $("pending").innerHTML = pending.length ? pending.map(p => `
+    <div class="border border-amber-300 bg-amber-50 rounded-lg p-4">
+      <p class="font-semibold text-amber-900">Action critique (${esc(p.risk_level)}) : ${esc(p.text || p.selector)}</p>
+      <p class="text-amber-800">${esc(p.reasons.join(" ; "))}</p>
+      <p class="text-xs text-amber-700 break-all">${esc(p.url)}</p>
+      <div class="mt-3 flex gap-2">
+        <button onclick="decide('${p.id}', true)" class="bg-red-600 text-white px-4 py-1.5 rounded-lg font-medium">Confirmer l'exécution</button>
+        <button onclick="decide('${p.id}', false)" class="bg-white border px-4 py-1.5 rounded-lg font-medium">Refuser</button>
+      </div>
+    </div>`).join("") : "Aucune action en attente.";
+
+  const runs = await api("/api/runs").catch(() => []);
+  $("runs").innerHTML = runs.length ? runs.map(r => `
+    <button onclick="showRun(${r.id})" class="w-full text-left border rounded-lg px-4 py-2.5 hover:bg-slate-50 flex items-center gap-3">
+      <span class="font-mono">#${r.id}</span><span class="font-medium">${esc(r.workflow)}</span>
+      <span class="text-xs px-2 py-0.5 rounded-full ${statusBadge(r.status)}">${esc(r.status)}</span>
+      <span class="text-slate-400 text-xs ml-auto">${esc((r.started_at || "").slice(0, 19).replace("T", " "))}</span>
+    </button>`).join("") : "Aucun parcours pour le moment.";
+
+  const guides = await api("/api/guides").catch(() => []);
+  $("guides").innerHTML = guides.length ? guides.map(g => `
+    <button onclick="showGuide(${g.id})" class="w-full text-left border rounded-lg px-4 py-2.5 hover:bg-slate-50">
+      <span class="font-mono">#${g.id}</span> <span class="font-medium">${esc(g.title)}</span>
+    </button>`).join("") : "Aucun guide pour le moment — lancez un parcours.";
+}
+
+refresh();
+setInterval(refresh, 2000);  // suivi en direct par polling
+</script>
+</body>
+</html>
